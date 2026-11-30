@@ -33,7 +33,8 @@ public class QuarkusRabbitmqNonDefaultClientConfigTest extends RabbitMQConfigTes
 
         Properties properties = RabbitMQHelper.newProperties(params);
         assertRabbitMQConfig(config.clients().get(RabbitMQClientsConfig.DEFAULT_CLIENT_NAME), properties);
-        Assertions.assertEquals(200, config.clients().get(RabbitMQClientsConfig.DEFAULT_CLIENT_NAME).connectionCloseTimeout());
+        Assertions.assertEquals(200,
+                config.clients().get(RabbitMQClientsConfig.DEFAULT_CLIENT_NAME).amqp091().connectionCloseTimeout());
     }
 
 }

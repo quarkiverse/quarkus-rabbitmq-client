@@ -39,7 +39,7 @@ public class QuarkusRabbitMQShutdownTest {
                             QuarkusRabbitMQShutdownTest.class.getResource("/rabbitmq/rabbitmq-properties.properties"),
                             "application.properties"))
             // the default (-1) waits forever for a connection close, so a regression would hang the shutdown
-            .overrideConfigKey("quarkus.rabbitmqclient.connection-close-timeout", "5000")
+            .overrideConfigKey("quarkus.rabbitmqclient.amqp-091.connection-close-timeout", "5000")
             .setAfterUndeployListener(QuarkusRabbitMQShutdownTest::assertShutdownSignalReceived);
 
     @Inject
