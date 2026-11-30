@@ -52,10 +52,10 @@ class RabbitMQHelper {
     private static ConnectionFactory newConnectionFactory(RabbitMQClientParams params) {
         ConnectionFactory cf = new ConnectionFactory();
         cf.setSharedExecutor(params.getExecutorService());
-        cf.setSaslConfig(params.getConfig().sasl().getSaslConfig());
+        cf.setSaslConfig(params.getConfig().amqp091().sasl().getSaslConfig());
 
         ConnectionFactoryConfigurator.load(cf, newProperties(params), "");
-        cf.setMaxInboundMessageBodySize(params.getConfig().maxInboundMessageBodySize());
+        cf.setMaxInboundMessageBodySize(params.getConfig().amqp091().maxInboundMessageBodySize());
 
         params.getConfig().credentialsProvider().ifPresent(credentialsProvider -> {
 
@@ -134,47 +134,48 @@ class RabbitMQHelper {
         properties.setProperty(ConnectionFactoryConfigurator.HOST, params.getConfig().hostname());
         properties.setProperty(ConnectionFactoryConfigurator.PORT, Integer.toString(params.getConfig().port()));
         properties.setProperty(ConnectionFactoryConfigurator.CONNECTION_CHANNEL_MAX,
-                Integer.toString(params.getConfig().requestedChannelMax()));
+                Integer.toString(params.getConfig().amqp091().requestedChannelMax()));
         properties.setProperty(ConnectionFactoryConfigurator.CONNECTION_FRAME_MAX,
-                Integer.toString(params.getConfig().requestedFrameMax()));
+                Integer.toString(params.getConfig().amqp091().requestedFrameMax()));
         properties.setProperty(ConnectionFactoryConfigurator.CONNECTION_HEARTBEAT,
-                Integer.toString(params.getConfig().requestedHeartbeat()));
+                Integer.toString(params.getConfig().amqp091().requestedHeartbeat()));
         properties.setProperty(ConnectionFactoryConfigurator.CONNECTION_TIMEOUT,
-                Integer.toString(params.getConfig().connectionTimeout()));
+                Integer.toString(params.getConfig().amqp091().connectionTimeout()));
         properties.setProperty(ConnectionFactoryConfigurator.HANDSHAKE_TIMEOUT,
-                Integer.toString(params.getConfig().handshakeTimeout()));
+                Integer.toString(params.getConfig().amqp091().handshakeTimeout()));
         properties.setProperty(ConnectionFactoryConfigurator.SHUTDOWN_TIMEOUT,
-                Integer.toString(params.getConfig().shutdownTimeout()));
+                Integer.toString(params.getConfig().amqp091().shutdownTimeout()));
 
         // client properties
         properties.setProperty(ConnectionFactoryConfigurator.CLIENT_PROPERTIES_PREFIX, CLIENT_PROPERTY_PREFIX);
-        params.getConfig().properties().forEach((name, value) -> {
+        params.getConfig().amqp091().properties().forEach((name, value) -> {
             properties.setProperty(CLIENT_PROPERTY_PREFIX + name, value);
         });
 
         properties.setProperty(ConnectionFactoryConfigurator.CONNECTION_RECOVERY_ENABLED,
-                Boolean.toString(params.getConfig().connectionRecovery()));
+                Boolean.toString(params.getConfig().amqp091().connectionRecovery()));
         properties.setProperty(ConnectionFactoryConfigurator.TOPOLOGY_RECOVERY_ENABLED,
-                Boolean.toString(params.getConfig().topologyRecovery()));
+                Boolean.toString(params.getConfig().amqp091().topologyRecovery()));
         properties.setProperty(ConnectionFactoryConfigurator.CONNECTION_RECOVERY_INTERVAL,
-                Integer.toString(params.getConfig().networkRecoveryInterval()));
+                Integer.toString(params.getConfig().amqp091().networkRecoveryInterval()));
         properties.setProperty(ConnectionFactoryConfigurator.CHANNEL_RPC_TIMEOUT,
-                Integer.toString(params.getConfig().channelRpcTimeout()));
+                Integer.toString(params.getConfig().amqp091().channelRpcTimeout()));
         properties.setProperty(ConnectionFactoryConfigurator.CHANNEL_SHOULD_CHECK_RPC_RESPONSE_TYPE,
-                Boolean.toString(params.getConfig().channelRpcResponseTypeCheck()));
+                Boolean.toString(params.getConfig().amqp091().channelRpcResponseTypeCheck()));
 
         // NIO
-        properties.setProperty(ConnectionFactoryConfigurator.USE_NIO, Boolean.toString(params.getConfig().nio().enabled()));
+        properties.setProperty(ConnectionFactoryConfigurator.USE_NIO,
+                Boolean.toString(params.getConfig().amqp091().nio().enabled()));
         properties.setProperty(ConnectionFactoryConfigurator.NIO_READ_BYTE_BUFFER_SIZE,
-                Integer.toString(params.getConfig().nio().readByteBufferSize()));
+                Integer.toString(params.getConfig().amqp091().nio().readByteBufferSize()));
         properties.setProperty(ConnectionFactoryConfigurator.NIO_WRITE_BYTE_BUFFER_SIZE,
-                Integer.toString(params.getConfig().nio().writeByteBufferSize()));
+                Integer.toString(params.getConfig().amqp091().nio().writeByteBufferSize()));
         properties.setProperty(ConnectionFactoryConfigurator.NIO_NB_IO_THREADS,
-                Integer.toString(params.getConfig().nio().threads()));
+                Integer.toString(params.getConfig().amqp091().nio().threads()));
         properties.setProperty(ConnectionFactoryConfigurator.NIO_WRITE_ENQUEUING_TIMEOUT_IN_MS,
-                Integer.toString(params.getConfig().nio().writeEnqueuingTimeout()));
+                Integer.toString(params.getConfig().amqp091().nio().writeEnqueuingTimeout()));
         properties.setProperty(ConnectionFactoryConfigurator.NIO_WRITE_QUEUE_CAPACITY,
-                Integer.toString(params.getConfig().nio().writeQueueCapacity()));
+                Integer.toString(params.getConfig().amqp091().nio().writeQueueCapacity()));
 
         // TLS Configuration
         if (params.getConfig().tls() != null && params.getConfig().tls().enabled()) {

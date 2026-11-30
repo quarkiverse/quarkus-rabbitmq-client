@@ -113,6 +113,27 @@ If credential is renewable and has "expires-at" will be create `com.rabbitmq.cli
 === Disabling Clients
 It is possible to disable clients using the `quarkus.rabbitmqclient.<client-name>.client-enabled=false` configuration property. To disable the default client, use `quarkus.rabbitmqclient.client-enabled=false`.
 
+=== AMQP 0-9-1 Settings
+Settings specific to the AMQP 0-9-1 protocol, such as heartbeat, timeouts, recovery, SASL, NIO and client properties, are in the `amqp-091` group of a client. Connection settings (`uri`, `addresses`, `hostname`, `port`, `virtual-host`, credentials and `tls`) stay at the client level.
+
+```properties
+# default client
+quarkus.rabbitmqclient.amqp-091.requested-heartbeat=30
+quarkus.rabbitmqclient.amqp-091.nio.enabled=true
+quarkus.rabbitmqclient.amqp-091.properties.my-prop=my-value
+# named client
+quarkus.rabbitmqclient.<name>.amqp-091.requested-heartbeat=30
+```
+
+NOTE: The former keys without the `amqp-091` group (e.g. `quarkus.rabbitmqclient.requested-heartbeat`) are deprecated and will be removed in a future release. They are still applied when the corresponding `amqp-091` key is not set, and a warning naming the replacement key is logged at startup for each of them. When both are set, the `amqp-091` key wins.
+
+Edge cases of the deprecated keys:
+
+* An `amqp-091` key wins over a deprecated key from any source, also when the deprecated key comes from a source with a higher ordinal, such as a system property or environment variable.
+* A value Quarkus only recorded at build time is not a source available at runtime. A deprecated key set at runtime wins over an `amqp-091` key that is only set at build time.
+* Deprecated keys set only as environment variables in a format that cannot be mapped back, such as `properties.*` entries or keys of a client that is only configured through environment variables, are applied but not reported with a warning.
+* The client names `amqp-091` and `amqp-10` are reserved for protocol groups. Do not use `nio` or `properties` as client names either: deprecated keys of a client named `amqp-091`, `nio` or `properties` are read as keys of the default client.
+
 === Virtual Threads
 Consumer deliveries can be dispatched on virtual threads, using the Quarkus managed virtual threads executor. This is configured per client and disabled by default.
 

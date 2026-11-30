@@ -79,6 +79,15 @@ class QuarkusRabbitMQClientProcessor {
         return new CloseClientsOnShutdownBuildItem();
     }
 
+    /**
+     * Logs a warning for each deprecated flat AMQP 0-9-1 configuration key in use.
+     */
+    @Record(ExecutionTime.RUNTIME_INIT)
+    @BuildStep
+    void warnDeprecatedConfig(RabbitMQRecorder recorder) {
+        recorder.warnDeprecatedConfig();
+    }
+
     @Record(ExecutionTime.RUNTIME_INIT)
     @BuildStep
     void produceClientBeans(RabbitMQRecorder recorder, List<QuarkusRabbitMQClientBuildItem> resolvedClients,

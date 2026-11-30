@@ -175,6 +175,87 @@ public class QuarkusRabbitmqReadyCheckTest {
     private RabbitMQClientConfig newClientConfig(String id) {
         return new RabbitMQClientConfig() {
             private final Map<String, Address> addresses = new HashMap<>();
+            private final Amqp091Config amqp091 = new Amqp091Config() {
+                @Override
+                public int connectionTimeout() {
+                    return 0;
+                }
+
+                @Override
+                public int connectionCloseTimeout() {
+                    return 0;
+                }
+
+                @Override
+                public int requestedHeartbeat() {
+                    return 0;
+                }
+
+                @Override
+                public int handshakeTimeout() {
+                    return 0;
+                }
+
+                @Override
+                public int shutdownTimeout() {
+                    return 0;
+                }
+
+                @Override
+                public int requestedChannelMax() {
+                    return 0;
+                }
+
+                @Override
+                public int requestedFrameMax() {
+                    return 0;
+                }
+
+                @Override
+                public int maxInboundMessageBodySize() {
+                    return 0;
+                }
+
+                @Override
+                public int networkRecoveryInterval() {
+                    return 0;
+                }
+
+                @Override
+                public int channelRpcTimeout() {
+                    return 0;
+                }
+
+                @Override
+                public boolean channelRpcResponseTypeCheck() {
+                    return false;
+                }
+
+                @Override
+                public boolean connectionRecovery() {
+                    return false;
+                }
+
+                @Override
+                public boolean topologyRecovery() {
+                    return false;
+                }
+
+                @Override
+                public SaslType sasl() {
+                    return null;
+                }
+
+                @Override
+                public NioConfig nio() {
+                    return null;
+                }
+
+                @Override
+                public Map<String, String> properties() {
+                    return null;
+                }
+            };
 
             @Override
             public Optional<String> uri() {
@@ -222,76 +303,6 @@ public class QuarkusRabbitmqReadyCheckTest {
             }
 
             @Override
-            public int connectionTimeout() {
-                return 0;
-            }
-
-            @Override
-            public int connectionCloseTimeout() {
-                return 0;
-            }
-
-            @Override
-            public int requestedHeartbeat() {
-                return 0;
-            }
-
-            @Override
-            public int handshakeTimeout() {
-                return 0;
-            }
-
-            @Override
-            public int shutdownTimeout() {
-                return 0;
-            }
-
-            @Override
-            public int requestedChannelMax() {
-                return 0;
-            }
-
-            @Override
-            public int requestedFrameMax() {
-                return 0;
-            }
-
-            @Override
-            public int maxInboundMessageBodySize() {
-                return 0;
-            }
-
-            @Override
-            public int networkRecoveryInterval() {
-                return 0;
-            }
-
-            @Override
-            public int channelRpcTimeout() {
-                return 0;
-            }
-
-            @Override
-            public boolean channelRpcResponseTypeCheck() {
-                return false;
-            }
-
-            @Override
-            public boolean connectionRecovery() {
-                return false;
-            }
-
-            @Override
-            public boolean topologyRecovery() {
-                return false;
-            }
-
-            @Override
-            public SaslType sasl() {
-                return null;
-            }
-
-            @Override
             public boolean virtualThreadsEnabled() {
                 return false;
             }
@@ -302,13 +313,8 @@ public class QuarkusRabbitmqReadyCheckTest {
             }
 
             @Override
-            public NioConfig nio() {
-                return null;
-            }
-
-            @Override
-            public Map<String, String> properties() {
-                return null;
+            public Amqp091Config amqp091() {
+                return amqp091;
             }
         };
     }

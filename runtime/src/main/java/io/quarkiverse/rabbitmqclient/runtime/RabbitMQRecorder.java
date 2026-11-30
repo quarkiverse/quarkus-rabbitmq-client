@@ -1,13 +1,18 @@
 package io.quarkiverse.rabbitmqclient.runtime;
 
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Map;
+import java.util.Set;
 import java.util.concurrent.ExecutorService;
 import java.util.function.Function;
 
 import jakarta.enterprise.inject.Any;
 import jakarta.enterprise.inject.Instance;
 import jakarta.enterprise.util.TypeLiteral;
+
+import org.eclipse.microprofile.config.ConfigProvider;
+import org.jboss.logging.Logger;
 
 import com.rabbitmq.client.NoOpMetricsCollector;
 
@@ -21,9 +26,12 @@ import io.quarkus.arc.SyntheticCreationalContext;
 import io.quarkus.runtime.LaunchMode;
 import io.quarkus.runtime.RuntimeValue;
 import io.quarkus.runtime.annotations.Recorder;
+import io.smallrye.config.SmallRyeConfig;
 
 @Recorder
 public class RabbitMQRecorder {
+
+    private static final Logger log = Logger.getLogger(RabbitMQRecorder.class);
 
     private final RuntimeValue<RabbitMQClientsConfig> config;
 
@@ -41,6 +49,17 @@ public class RabbitMQRecorder {
             }
             return new RabbitMQClientsImpl(defaultId, resolvedClients);
         };
+    }
+
+    // RUNTIME INIT
+    public void warnDeprecatedConfig() {
+        Set<String> clientNames = new HashSet<>(config.getValue().clients().keySet());
+        clientNames.add(RabbitMQClientsConfig.DEFAULT_CLIENT_NAME);
+        SmallRyeConfig smallRyeConfig = ConfigProvider.getConfig().unwrap(SmallRyeConfig.class);
+        Amqp091ConfigFallbackInterceptor.deprecatedNamesInUse(smallRyeConfig, clientNames)
+                .forEach((flatName, groupName) -> log.warnf(
+                        "Configuration property %s is deprecated and will be removed in a future release, use %s instead",
+                        flatName, groupName));
     }
 
     // RUNTIME INIT

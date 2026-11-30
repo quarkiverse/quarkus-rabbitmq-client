@@ -80,93 +80,6 @@ public interface RabbitMQClientConfig {
     int port();
 
     /**
-     * Connection timeout in milliseconds
-     */
-    @WithDefault("" + ConnectionFactory.DEFAULT_CONNECTION_TIMEOUT)
-    int connectionTimeout();
-
-    /**
-     * Connection close timeout in milliseconds
-     */
-    @WithDefault("-1")
-    int connectionCloseTimeout();
-
-    /**
-     * Heartbeat interval in seconds
-     */
-    @WithDefault("" + ConnectionFactory.DEFAULT_HEARTBEAT)
-    int requestedHeartbeat();
-
-    /**
-     * Handshake timeout in milliseconds
-     */
-    @WithDefault("" + ConnectionFactory.DEFAULT_HANDSHAKE_TIMEOUT)
-    int handshakeTimeout();
-
-    /**
-     * Shutdown timeout in milliseconds
-     */
-    @WithDefault("" + ConnectionFactory.DEFAULT_SHUTDOWN_TIMEOUT)
-    int shutdownTimeout();
-
-    /**
-     * Maximum number of channels per connection
-     */
-    @WithDefault("" + ConnectionFactory.DEFAULT_CHANNEL_MAX)
-    int requestedChannelMax();
-
-    /**
-     * Maximum frame size
-     */
-    @WithDefault("" + ConnectionFactory.DEFAULT_FRAME_MAX)
-    int requestedFrameMax();
-
-    /**
-     * Maximum body size of inbound (received) messages in bytes.
-     *
-     * <p>
-     * Default value is 67,108,864 (64 MiB).
-     */
-    @WithDefault("67108864")
-    int maxInboundMessageBodySize();
-
-    /**
-     * Network recovery interval in milliseconds
-     */
-    @WithDefault("" + ConnectionFactory.DEFAULT_NETWORK_RECOVERY_INTERVAL)
-    int networkRecoveryInterval();
-
-    /**
-     * Channel RPC timeout in milliseconds
-     */
-    @WithDefault("600000")
-    int channelRpcTimeout();
-
-    /**
-     * Validate channel RPC response type
-     */
-    @WithDefault("false")
-    boolean channelRpcResponseTypeCheck();
-
-    /**
-     * Recover connection on failure
-     */
-    @WithDefault("true")
-    boolean connectionRecovery();
-
-    /**
-     * Recover topology on failure
-     */
-    @WithDefault("true")
-    boolean topologyRecovery();
-
-    /**
-     * SASL authentication mechanisms
-     */
-    @WithDefault("plain")
-    SaslType sasl();
-
-    /**
      * Dispatch consumer deliveries on virtual threads, using the Quarkus managed virtual threads executor.
      * Only affects consumer callbacks, not publishing, heartbeats or NIO. Falls back to the worker pool when
      * virtual threads are disabled ({@code quarkus.virtual-threads.enabled=false}) or not supported by the JVM.
@@ -182,17 +95,11 @@ public interface RabbitMQClientConfig {
     TlsConfig tls();
 
     /**
-     * Non-blocking IO configuration
+     * AMQP 0-9-1 protocol configuration
      */
+    @WithName("amqp-091")
     @ConfigDocSection
-    NioConfig nio();
-
-    /**
-     * Client properties
-     */
-    @ConfigDocMapKey("property-name")
-    @ConfigDocSection
-    Map<String, String> properties();
+    Amqp091Config amqp091();
 
     @ConfigGroup
     interface Address {
@@ -207,6 +114,113 @@ public interface RabbitMQClientConfig {
          */
         int port();
 
+    }
+
+    /**
+     * AMQP 0-9-1 protocol configuration of a client.
+     */
+    @ConfigGroup
+    interface Amqp091Config {
+
+        /**
+         * Connection timeout in milliseconds
+         */
+        @WithDefault("" + ConnectionFactory.DEFAULT_CONNECTION_TIMEOUT)
+        int connectionTimeout();
+
+        /**
+         * Connection close timeout in milliseconds
+         */
+        @WithDefault("-1")
+        int connectionCloseTimeout();
+
+        /**
+         * Heartbeat interval in seconds
+         */
+        @WithDefault("" + ConnectionFactory.DEFAULT_HEARTBEAT)
+        int requestedHeartbeat();
+
+        /**
+         * Handshake timeout in milliseconds
+         */
+        @WithDefault("" + ConnectionFactory.DEFAULT_HANDSHAKE_TIMEOUT)
+        int handshakeTimeout();
+
+        /**
+         * Shutdown timeout in milliseconds
+         */
+        @WithDefault("" + ConnectionFactory.DEFAULT_SHUTDOWN_TIMEOUT)
+        int shutdownTimeout();
+
+        /**
+         * Maximum number of channels per connection
+         */
+        @WithDefault("" + ConnectionFactory.DEFAULT_CHANNEL_MAX)
+        int requestedChannelMax();
+
+        /**
+         * Maximum frame size
+         */
+        @WithDefault("" + ConnectionFactory.DEFAULT_FRAME_MAX)
+        int requestedFrameMax();
+
+        /**
+         * Maximum body size of inbound (received) messages in bytes.
+         *
+         * <p>
+         * Default value is 67,108,864 (64 MiB).
+         */
+        @WithDefault("67108864")
+        int maxInboundMessageBodySize();
+
+        /**
+         * Network recovery interval in milliseconds
+         */
+        @WithDefault("" + ConnectionFactory.DEFAULT_NETWORK_RECOVERY_INTERVAL)
+        int networkRecoveryInterval();
+
+        /**
+         * Channel RPC timeout in milliseconds
+         */
+        @WithDefault("600000")
+        int channelRpcTimeout();
+
+        /**
+         * Validate channel RPC response type
+         */
+        @WithDefault("false")
+        boolean channelRpcResponseTypeCheck();
+
+        /**
+         * Recover connection on failure
+         */
+        @WithDefault("true")
+        boolean connectionRecovery();
+
+        /**
+         * Recover topology on failure
+         */
+        @WithDefault("true")
+        boolean topologyRecovery();
+
+        /**
+         * SASL authentication mechanisms
+         */
+        @WithDefault("plain")
+        SaslType sasl();
+
+        /**
+         * Non-blocking IO configuration
+         */
+        @ConfigDocSection
+        NioConfig nio();
+
+        /**
+         * Client properties
+         */
+        @ConfigDocMapKey("property-name")
+        @ConfigDocSection
+        Map<String, String> properties();
     }
 
     @ConfigGroup

@@ -16,40 +16,40 @@ public abstract class RabbitMQConfigTest {
         Assertions.assertEquals(config.virtualHost(), properties.getProperty(ConnectionFactoryConfigurator.VIRTUAL_HOST));
         Assertions.assertEquals(config.hostname(), properties.getProperty(ConnectionFactoryConfigurator.HOST));
         Assertions.assertEquals(asString(config.port()), properties.getProperty(ConnectionFactoryConfigurator.PORT));
-        Assertions.assertEquals(asString(config.requestedChannelMax()),
+        Assertions.assertEquals(asString(config.amqp091().requestedChannelMax()),
                 properties.getProperty(ConnectionFactoryConfigurator.CONNECTION_CHANNEL_MAX));
-        Assertions.assertEquals(asString(config.requestedFrameMax()),
+        Assertions.assertEquals(asString(config.amqp091().requestedFrameMax()),
                 properties.getProperty(ConnectionFactoryConfigurator.CONNECTION_FRAME_MAX));
-        Assertions.assertEquals(asString(config.requestedHeartbeat()),
+        Assertions.assertEquals(asString(config.amqp091().requestedHeartbeat()),
                 properties.getProperty(ConnectionFactoryConfigurator.CONNECTION_HEARTBEAT));
-        Assertions.assertEquals(asString(config.connectionTimeout()),
+        Assertions.assertEquals(asString(config.amqp091().connectionTimeout()),
                 properties.getProperty(ConnectionFactoryConfigurator.CONNECTION_TIMEOUT));
-        Assertions.assertEquals(asString(config.handshakeTimeout()),
+        Assertions.assertEquals(asString(config.amqp091().handshakeTimeout()),
                 properties.getProperty(ConnectionFactoryConfigurator.HANDSHAKE_TIMEOUT));
-        Assertions.assertEquals(asString(config.shutdownTimeout()),
+        Assertions.assertEquals(asString(config.amqp091().shutdownTimeout()),
                 properties.getProperty(ConnectionFactoryConfigurator.SHUTDOWN_TIMEOUT));
-        Assertions.assertEquals(asString(config.connectionRecovery()),
+        Assertions.assertEquals(asString(config.amqp091().connectionRecovery()),
                 properties.getProperty(ConnectionFactoryConfigurator.CONNECTION_RECOVERY_ENABLED));
-        Assertions.assertEquals(asString(config.topologyRecovery()),
+        Assertions.assertEquals(asString(config.amqp091().topologyRecovery()),
                 properties.getProperty(ConnectionFactoryConfigurator.TOPOLOGY_RECOVERY_ENABLED));
-        Assertions.assertEquals(asString(config.networkRecoveryInterval()),
+        Assertions.assertEquals(asString(config.amqp091().networkRecoveryInterval()),
                 properties.getProperty(ConnectionFactoryConfigurator.CONNECTION_RECOVERY_INTERVAL));
-        Assertions.assertEquals(asString(config.channelRpcTimeout()),
+        Assertions.assertEquals(asString(config.amqp091().channelRpcTimeout()),
                 properties.getProperty(ConnectionFactoryConfigurator.CHANNEL_RPC_TIMEOUT));
-        Assertions.assertEquals(asString(config.channelRpcResponseTypeCheck()),
+        Assertions.assertEquals(asString(config.amqp091().channelRpcResponseTypeCheck()),
                 properties.getProperty(ConnectionFactoryConfigurator.CHANNEL_SHOULD_CHECK_RPC_RESPONSE_TYPE));
 
         // NIO configuration
-        if (config.nio().enabled()) {
-            Assertions.assertEquals(asString(config.nio().threads()),
+        if (config.amqp091().nio().enabled()) {
+            Assertions.assertEquals(asString(config.amqp091().nio().threads()),
                     properties.getProperty(ConnectionFactoryConfigurator.NIO_NB_IO_THREADS));
-            Assertions.assertEquals(asString(config.nio().readByteBufferSize()),
+            Assertions.assertEquals(asString(config.amqp091().nio().readByteBufferSize()),
                     properties.getProperty(ConnectionFactoryConfigurator.NIO_READ_BYTE_BUFFER_SIZE));
-            Assertions.assertEquals(asString(config.nio().writeByteBufferSize()),
+            Assertions.assertEquals(asString(config.amqp091().nio().writeByteBufferSize()),
                     properties.getProperty(ConnectionFactoryConfigurator.NIO_WRITE_BYTE_BUFFER_SIZE));
-            Assertions.assertEquals(asString(config.nio().writeQueueCapacity()),
+            Assertions.assertEquals(asString(config.amqp091().nio().writeQueueCapacity()),
                     properties.getProperty(ConnectionFactoryConfigurator.NIO_WRITE_QUEUE_CAPACITY));
-            Assertions.assertEquals(asString(config.nio().writeEnqueuingTimeout()),
+            Assertions.assertEquals(asString(config.amqp091().nio().writeEnqueuingTimeout()),
                     properties.getProperty(ConnectionFactoryConfigurator.NIO_WRITE_ENQUEUING_TIMEOUT_IN_MS));
         }
 
@@ -87,7 +87,7 @@ public abstract class RabbitMQConfigTest {
         // client properties
         Assertions.assertEquals(RabbitMQHelper.CLIENT_PROPERTY_PREFIX,
                 properties.getProperty(ConnectionFactoryConfigurator.CLIENT_PROPERTIES_PREFIX));
-        config.properties().forEach((name, value) -> {
+        config.amqp091().properties().forEach((name, value) -> {
             Assertions.assertEquals(value, properties.getProperty(RabbitMQHelper.CLIENT_PROPERTY_PREFIX + name));
         });
     }

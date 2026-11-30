@@ -317,372 +317,6 @@ endif::add-copy-button-to-env-var[]
 |int
 |`+++-1+++`
 
-a| [[quarkus-rabbitmq-client_quarkus-rabbitmqclient-connection-timeout]] [.property-path]##link:#quarkus-rabbitmq-client_quarkus-rabbitmqclient-connection-timeout[`+++quarkus.rabbitmqclient.connection-timeout+++`]##
-ifdef::add-copy-button-to-config-props[]
-config_property_copy_button:+++quarkus.rabbitmqclient.connection-timeout+++[]
-endif::add-copy-button-to-config-props[]
-
-
-`+++quarkus.rabbitmqclient."client-name".connection-timeout+++`
-ifdef::add-copy-button-to-config-props[]
-config_property_copy_button:+++quarkus.rabbitmqclient."client-name".connection-timeout+++[]
-endif::add-copy-button-to-config-props[]
-
-[.description]
---
-Connection timeout in milliseconds
-
-
-ifdef::add-copy-button-to-env-var[]
-Environment variable: env_var_with_copy_button:+++QUARKUS_RABBITMQCLIENT_CONNECTION_TIMEOUT+++[]
-endif::add-copy-button-to-env-var[]
-ifndef::add-copy-button-to-env-var[]
-Environment variable: `+++QUARKUS_RABBITMQCLIENT_CONNECTION_TIMEOUT+++`
-endif::add-copy-button-to-env-var[]
---
-|int
-|`+++60000+++`
-
-a| [[quarkus-rabbitmq-client_quarkus-rabbitmqclient-connection-close-timeout]] [.property-path]##link:#quarkus-rabbitmq-client_quarkus-rabbitmqclient-connection-close-timeout[`+++quarkus.rabbitmqclient.connection-close-timeout+++`]##
-ifdef::add-copy-button-to-config-props[]
-config_property_copy_button:+++quarkus.rabbitmqclient.connection-close-timeout+++[]
-endif::add-copy-button-to-config-props[]
-
-
-`+++quarkus.rabbitmqclient."client-name".connection-close-timeout+++`
-ifdef::add-copy-button-to-config-props[]
-config_property_copy_button:+++quarkus.rabbitmqclient."client-name".connection-close-timeout+++[]
-endif::add-copy-button-to-config-props[]
-
-[.description]
---
-Connection close timeout in milliseconds
-
-
-ifdef::add-copy-button-to-env-var[]
-Environment variable: env_var_with_copy_button:+++QUARKUS_RABBITMQCLIENT_CONNECTION_CLOSE_TIMEOUT+++[]
-endif::add-copy-button-to-env-var[]
-ifndef::add-copy-button-to-env-var[]
-Environment variable: `+++QUARKUS_RABBITMQCLIENT_CONNECTION_CLOSE_TIMEOUT+++`
-endif::add-copy-button-to-env-var[]
---
-|int
-|`+++-1+++`
-
-a| [[quarkus-rabbitmq-client_quarkus-rabbitmqclient-requested-heartbeat]] [.property-path]##link:#quarkus-rabbitmq-client_quarkus-rabbitmqclient-requested-heartbeat[`+++quarkus.rabbitmqclient.requested-heartbeat+++`]##
-ifdef::add-copy-button-to-config-props[]
-config_property_copy_button:+++quarkus.rabbitmqclient.requested-heartbeat+++[]
-endif::add-copy-button-to-config-props[]
-
-
-`+++quarkus.rabbitmqclient."client-name".requested-heartbeat+++`
-ifdef::add-copy-button-to-config-props[]
-config_property_copy_button:+++quarkus.rabbitmqclient."client-name".requested-heartbeat+++[]
-endif::add-copy-button-to-config-props[]
-
-[.description]
---
-Heartbeat interval in seconds
-
-
-ifdef::add-copy-button-to-env-var[]
-Environment variable: env_var_with_copy_button:+++QUARKUS_RABBITMQCLIENT_REQUESTED_HEARTBEAT+++[]
-endif::add-copy-button-to-env-var[]
-ifndef::add-copy-button-to-env-var[]
-Environment variable: `+++QUARKUS_RABBITMQCLIENT_REQUESTED_HEARTBEAT+++`
-endif::add-copy-button-to-env-var[]
---
-|int
-|`+++60+++`
-
-a| [[quarkus-rabbitmq-client_quarkus-rabbitmqclient-handshake-timeout]] [.property-path]##link:#quarkus-rabbitmq-client_quarkus-rabbitmqclient-handshake-timeout[`+++quarkus.rabbitmqclient.handshake-timeout+++`]##
-ifdef::add-copy-button-to-config-props[]
-config_property_copy_button:+++quarkus.rabbitmqclient.handshake-timeout+++[]
-endif::add-copy-button-to-config-props[]
-
-
-`+++quarkus.rabbitmqclient."client-name".handshake-timeout+++`
-ifdef::add-copy-button-to-config-props[]
-config_property_copy_button:+++quarkus.rabbitmqclient."client-name".handshake-timeout+++[]
-endif::add-copy-button-to-config-props[]
-
-[.description]
---
-Handshake timeout in milliseconds
-
-
-ifdef::add-copy-button-to-env-var[]
-Environment variable: env_var_with_copy_button:+++QUARKUS_RABBITMQCLIENT_HANDSHAKE_TIMEOUT+++[]
-endif::add-copy-button-to-env-var[]
-ifndef::add-copy-button-to-env-var[]
-Environment variable: `+++QUARKUS_RABBITMQCLIENT_HANDSHAKE_TIMEOUT+++`
-endif::add-copy-button-to-env-var[]
---
-|int
-|`+++10000+++`
-
-a| [[quarkus-rabbitmq-client_quarkus-rabbitmqclient-shutdown-timeout]] [.property-path]##link:#quarkus-rabbitmq-client_quarkus-rabbitmqclient-shutdown-timeout[`+++quarkus.rabbitmqclient.shutdown-timeout+++`]##
-ifdef::add-copy-button-to-config-props[]
-config_property_copy_button:+++quarkus.rabbitmqclient.shutdown-timeout+++[]
-endif::add-copy-button-to-config-props[]
-
-
-`+++quarkus.rabbitmqclient."client-name".shutdown-timeout+++`
-ifdef::add-copy-button-to-config-props[]
-config_property_copy_button:+++quarkus.rabbitmqclient."client-name".shutdown-timeout+++[]
-endif::add-copy-button-to-config-props[]
-
-[.description]
---
-Shutdown timeout in milliseconds
-
-
-ifdef::add-copy-button-to-env-var[]
-Environment variable: env_var_with_copy_button:+++QUARKUS_RABBITMQCLIENT_SHUTDOWN_TIMEOUT+++[]
-endif::add-copy-button-to-env-var[]
-ifndef::add-copy-button-to-env-var[]
-Environment variable: `+++QUARKUS_RABBITMQCLIENT_SHUTDOWN_TIMEOUT+++`
-endif::add-copy-button-to-env-var[]
---
-|int
-|`+++10000+++`
-
-a| [[quarkus-rabbitmq-client_quarkus-rabbitmqclient-requested-channel-max]] [.property-path]##link:#quarkus-rabbitmq-client_quarkus-rabbitmqclient-requested-channel-max[`+++quarkus.rabbitmqclient.requested-channel-max+++`]##
-ifdef::add-copy-button-to-config-props[]
-config_property_copy_button:+++quarkus.rabbitmqclient.requested-channel-max+++[]
-endif::add-copy-button-to-config-props[]
-
-
-`+++quarkus.rabbitmqclient."client-name".requested-channel-max+++`
-ifdef::add-copy-button-to-config-props[]
-config_property_copy_button:+++quarkus.rabbitmqclient."client-name".requested-channel-max+++[]
-endif::add-copy-button-to-config-props[]
-
-[.description]
---
-Maximum number of channels per connection
-
-
-ifdef::add-copy-button-to-env-var[]
-Environment variable: env_var_with_copy_button:+++QUARKUS_RABBITMQCLIENT_REQUESTED_CHANNEL_MAX+++[]
-endif::add-copy-button-to-env-var[]
-ifndef::add-copy-button-to-env-var[]
-Environment variable: `+++QUARKUS_RABBITMQCLIENT_REQUESTED_CHANNEL_MAX+++`
-endif::add-copy-button-to-env-var[]
---
-|int
-|`+++2047+++`
-
-a| [[quarkus-rabbitmq-client_quarkus-rabbitmqclient-requested-frame-max]] [.property-path]##link:#quarkus-rabbitmq-client_quarkus-rabbitmqclient-requested-frame-max[`+++quarkus.rabbitmqclient.requested-frame-max+++`]##
-ifdef::add-copy-button-to-config-props[]
-config_property_copy_button:+++quarkus.rabbitmqclient.requested-frame-max+++[]
-endif::add-copy-button-to-config-props[]
-
-
-`+++quarkus.rabbitmqclient."client-name".requested-frame-max+++`
-ifdef::add-copy-button-to-config-props[]
-config_property_copy_button:+++quarkus.rabbitmqclient."client-name".requested-frame-max+++[]
-endif::add-copy-button-to-config-props[]
-
-[.description]
---
-Maximum frame size
-
-
-ifdef::add-copy-button-to-env-var[]
-Environment variable: env_var_with_copy_button:+++QUARKUS_RABBITMQCLIENT_REQUESTED_FRAME_MAX+++[]
-endif::add-copy-button-to-env-var[]
-ifndef::add-copy-button-to-env-var[]
-Environment variable: `+++QUARKUS_RABBITMQCLIENT_REQUESTED_FRAME_MAX+++`
-endif::add-copy-button-to-env-var[]
---
-|int
-|`+++0+++`
-
-a| [[quarkus-rabbitmq-client_quarkus-rabbitmqclient-max-inbound-message-body-size]] [.property-path]##link:#quarkus-rabbitmq-client_quarkus-rabbitmqclient-max-inbound-message-body-size[`+++quarkus.rabbitmqclient.max-inbound-message-body-size+++`]##
-ifdef::add-copy-button-to-config-props[]
-config_property_copy_button:+++quarkus.rabbitmqclient.max-inbound-message-body-size+++[]
-endif::add-copy-button-to-config-props[]
-
-
-`+++quarkus.rabbitmqclient."client-name".max-inbound-message-body-size+++`
-ifdef::add-copy-button-to-config-props[]
-config_property_copy_button:+++quarkus.rabbitmqclient."client-name".max-inbound-message-body-size+++[]
-endif::add-copy-button-to-config-props[]
-
-[.description]
---
-Maximum body size of inbound (received) messages in bytes.
-
-Default value is 67,108,864 (64 MiB).
-
-
-ifdef::add-copy-button-to-env-var[]
-Environment variable: env_var_with_copy_button:+++QUARKUS_RABBITMQCLIENT_MAX_INBOUND_MESSAGE_BODY_SIZE+++[]
-endif::add-copy-button-to-env-var[]
-ifndef::add-copy-button-to-env-var[]
-Environment variable: `+++QUARKUS_RABBITMQCLIENT_MAX_INBOUND_MESSAGE_BODY_SIZE+++`
-endif::add-copy-button-to-env-var[]
---
-|int
-|`+++67108864+++`
-
-a| [[quarkus-rabbitmq-client_quarkus-rabbitmqclient-network-recovery-interval]] [.property-path]##link:#quarkus-rabbitmq-client_quarkus-rabbitmqclient-network-recovery-interval[`+++quarkus.rabbitmqclient.network-recovery-interval+++`]##
-ifdef::add-copy-button-to-config-props[]
-config_property_copy_button:+++quarkus.rabbitmqclient.network-recovery-interval+++[]
-endif::add-copy-button-to-config-props[]
-
-
-`+++quarkus.rabbitmqclient."client-name".network-recovery-interval+++`
-ifdef::add-copy-button-to-config-props[]
-config_property_copy_button:+++quarkus.rabbitmqclient."client-name".network-recovery-interval+++[]
-endif::add-copy-button-to-config-props[]
-
-[.description]
---
-Network recovery interval in milliseconds
-
-
-ifdef::add-copy-button-to-env-var[]
-Environment variable: env_var_with_copy_button:+++QUARKUS_RABBITMQCLIENT_NETWORK_RECOVERY_INTERVAL+++[]
-endif::add-copy-button-to-env-var[]
-ifndef::add-copy-button-to-env-var[]
-Environment variable: `+++QUARKUS_RABBITMQCLIENT_NETWORK_RECOVERY_INTERVAL+++`
-endif::add-copy-button-to-env-var[]
---
-|int
-|`+++5000+++`
-
-a| [[quarkus-rabbitmq-client_quarkus-rabbitmqclient-channel-rpc-timeout]] [.property-path]##link:#quarkus-rabbitmq-client_quarkus-rabbitmqclient-channel-rpc-timeout[`+++quarkus.rabbitmqclient.channel-rpc-timeout+++`]##
-ifdef::add-copy-button-to-config-props[]
-config_property_copy_button:+++quarkus.rabbitmqclient.channel-rpc-timeout+++[]
-endif::add-copy-button-to-config-props[]
-
-
-`+++quarkus.rabbitmqclient."client-name".channel-rpc-timeout+++`
-ifdef::add-copy-button-to-config-props[]
-config_property_copy_button:+++quarkus.rabbitmqclient."client-name".channel-rpc-timeout+++[]
-endif::add-copy-button-to-config-props[]
-
-[.description]
---
-Channel RPC timeout in milliseconds
-
-
-ifdef::add-copy-button-to-env-var[]
-Environment variable: env_var_with_copy_button:+++QUARKUS_RABBITMQCLIENT_CHANNEL_RPC_TIMEOUT+++[]
-endif::add-copy-button-to-env-var[]
-ifndef::add-copy-button-to-env-var[]
-Environment variable: `+++QUARKUS_RABBITMQCLIENT_CHANNEL_RPC_TIMEOUT+++`
-endif::add-copy-button-to-env-var[]
---
-|int
-|`+++600000+++`
-
-a| [[quarkus-rabbitmq-client_quarkus-rabbitmqclient-channel-rpc-response-type-check]] [.property-path]##link:#quarkus-rabbitmq-client_quarkus-rabbitmqclient-channel-rpc-response-type-check[`+++quarkus.rabbitmqclient.channel-rpc-response-type-check+++`]##
-ifdef::add-copy-button-to-config-props[]
-config_property_copy_button:+++quarkus.rabbitmqclient.channel-rpc-response-type-check+++[]
-endif::add-copy-button-to-config-props[]
-
-
-`+++quarkus.rabbitmqclient."client-name".channel-rpc-response-type-check+++`
-ifdef::add-copy-button-to-config-props[]
-config_property_copy_button:+++quarkus.rabbitmqclient."client-name".channel-rpc-response-type-check+++[]
-endif::add-copy-button-to-config-props[]
-
-[.description]
---
-Validate channel RPC response type
-
-
-ifdef::add-copy-button-to-env-var[]
-Environment variable: env_var_with_copy_button:+++QUARKUS_RABBITMQCLIENT_CHANNEL_RPC_RESPONSE_TYPE_CHECK+++[]
-endif::add-copy-button-to-env-var[]
-ifndef::add-copy-button-to-env-var[]
-Environment variable: `+++QUARKUS_RABBITMQCLIENT_CHANNEL_RPC_RESPONSE_TYPE_CHECK+++`
-endif::add-copy-button-to-env-var[]
---
-|boolean
-|`+++false+++`
-
-a| [[quarkus-rabbitmq-client_quarkus-rabbitmqclient-connection-recovery]] [.property-path]##link:#quarkus-rabbitmq-client_quarkus-rabbitmqclient-connection-recovery[`+++quarkus.rabbitmqclient.connection-recovery+++`]##
-ifdef::add-copy-button-to-config-props[]
-config_property_copy_button:+++quarkus.rabbitmqclient.connection-recovery+++[]
-endif::add-copy-button-to-config-props[]
-
-
-`+++quarkus.rabbitmqclient."client-name".connection-recovery+++`
-ifdef::add-copy-button-to-config-props[]
-config_property_copy_button:+++quarkus.rabbitmqclient."client-name".connection-recovery+++[]
-endif::add-copy-button-to-config-props[]
-
-[.description]
---
-Recover connection on failure
-
-
-ifdef::add-copy-button-to-env-var[]
-Environment variable: env_var_with_copy_button:+++QUARKUS_RABBITMQCLIENT_CONNECTION_RECOVERY+++[]
-endif::add-copy-button-to-env-var[]
-ifndef::add-copy-button-to-env-var[]
-Environment variable: `+++QUARKUS_RABBITMQCLIENT_CONNECTION_RECOVERY+++`
-endif::add-copy-button-to-env-var[]
---
-|boolean
-|`+++true+++`
-
-a| [[quarkus-rabbitmq-client_quarkus-rabbitmqclient-topology-recovery]] [.property-path]##link:#quarkus-rabbitmq-client_quarkus-rabbitmqclient-topology-recovery[`+++quarkus.rabbitmqclient.topology-recovery+++`]##
-ifdef::add-copy-button-to-config-props[]
-config_property_copy_button:+++quarkus.rabbitmqclient.topology-recovery+++[]
-endif::add-copy-button-to-config-props[]
-
-
-`+++quarkus.rabbitmqclient."client-name".topology-recovery+++`
-ifdef::add-copy-button-to-config-props[]
-config_property_copy_button:+++quarkus.rabbitmqclient."client-name".topology-recovery+++[]
-endif::add-copy-button-to-config-props[]
-
-[.description]
---
-Recover topology on failure
-
-
-ifdef::add-copy-button-to-env-var[]
-Environment variable: env_var_with_copy_button:+++QUARKUS_RABBITMQCLIENT_TOPOLOGY_RECOVERY+++[]
-endif::add-copy-button-to-env-var[]
-ifndef::add-copy-button-to-env-var[]
-Environment variable: `+++QUARKUS_RABBITMQCLIENT_TOPOLOGY_RECOVERY+++`
-endif::add-copy-button-to-env-var[]
---
-|boolean
-|`+++true+++`
-
-a| [[quarkus-rabbitmq-client_quarkus-rabbitmqclient-sasl]] [.property-path]##link:#quarkus-rabbitmq-client_quarkus-rabbitmqclient-sasl[`+++quarkus.rabbitmqclient.sasl+++`]##
-ifdef::add-copy-button-to-config-props[]
-config_property_copy_button:+++quarkus.rabbitmqclient.sasl+++[]
-endif::add-copy-button-to-config-props[]
-
-
-`+++quarkus.rabbitmqclient."client-name".sasl+++`
-ifdef::add-copy-button-to-config-props[]
-config_property_copy_button:+++quarkus.rabbitmqclient."client-name".sasl+++[]
-endif::add-copy-button-to-config-props[]
-
-[.description]
---
-SASL authentication mechanisms
-
-
-ifdef::add-copy-button-to-env-var[]
-Environment variable: env_var_with_copy_button:+++QUARKUS_RABBITMQCLIENT_SASL+++[]
-endif::add-copy-button-to-env-var[]
-ifndef::add-copy-button-to-env-var[]
-Environment variable: `+++QUARKUS_RABBITMQCLIENT_SASL+++`
-endif::add-copy-button-to-env-var[]
---
-a|`plain`, `external`
-|`+++plain+++`
-
 a| [[quarkus-rabbitmq-client_quarkus-rabbitmqclient-virtual-threads-enabled]] [.property-path]##link:#quarkus-rabbitmq-client_quarkus-rabbitmqclient-virtual-threads-enabled[`+++quarkus.rabbitmqclient.virtual-threads.enabled+++`]##
 ifdef::add-copy-button-to-config-props[]
 config_property_copy_button:+++quarkus.rabbitmqclient.virtual-threads.enabled+++[]
@@ -708,32 +342,6 @@ endif::add-copy-button-to-env-var[]
 --
 |boolean
 |`+++false+++`
-
-a| [[quarkus-rabbitmq-client_quarkus-rabbitmqclient-properties-property-name]] [.property-path]##link:#quarkus-rabbitmq-client_quarkus-rabbitmqclient-properties-property-name[`+++quarkus.rabbitmqclient.properties."property-name"+++`]##
-ifdef::add-copy-button-to-config-props[]
-config_property_copy_button:+++quarkus.rabbitmqclient.properties."property-name"+++[]
-endif::add-copy-button-to-config-props[]
-
-
-`+++quarkus.rabbitmqclient."client-name".properties."property-name"+++`
-ifdef::add-copy-button-to-config-props[]
-config_property_copy_button:+++quarkus.rabbitmqclient."client-name".properties."property-name"+++[]
-endif::add-copy-button-to-config-props[]
-
-[.description]
---
-Client properties
-
-
-ifdef::add-copy-button-to-env-var[]
-Environment variable: env_var_with_copy_button:+++QUARKUS_RABBITMQCLIENT_PROPERTIES__PROPERTY_NAME_+++[]
-endif::add-copy-button-to-env-var[]
-ifndef::add-copy-button-to-env-var[]
-Environment variable: `+++QUARKUS_RABBITMQCLIENT_PROPERTIES__PROPERTY_NAME_+++`
-endif::add-copy-button-to-env-var[]
---
-|Map<String,String>
-|
 
 h|[[quarkus-rabbitmq-client_section_quarkus-rabbitmqclient-addresses]] [.section-name.section-level1]##link:#quarkus-rabbitmq-client_section_quarkus-rabbitmqclient-addresses[Broker addresses for creating connections]##
 h|Type
@@ -1109,19 +717,389 @@ endif::add-copy-button-to-env-var[]
 |`+++true+++`
 
 
-h|[[quarkus-rabbitmq-client_section_quarkus-rabbitmqclient-nio]] [.section-name.section-level1]##link:#quarkus-rabbitmq-client_section_quarkus-rabbitmqclient-nio[Non-blocking IO configuration]##
+h|[[quarkus-rabbitmq-client_section_quarkus-rabbitmqclient-amqp-091]] [.section-name.section-level1]##link:#quarkus-rabbitmq-client_section_quarkus-rabbitmqclient-amqp-091[AMQP 0-9-1 protocol configuration]##
 h|Type
 h|Default
 
-a| [[quarkus-rabbitmq-client_quarkus-rabbitmqclient-nio-enabled]] [.property-path]##link:#quarkus-rabbitmq-client_quarkus-rabbitmqclient-nio-enabled[`+++quarkus.rabbitmqclient.nio.enabled+++`]##
+a| [[quarkus-rabbitmq-client_quarkus-rabbitmqclient-amqp-091-connection-timeout]] [.property-path]##link:#quarkus-rabbitmq-client_quarkus-rabbitmqclient-amqp-091-connection-timeout[`+++quarkus.rabbitmqclient.amqp-091.connection-timeout+++`]##
 ifdef::add-copy-button-to-config-props[]
-config_property_copy_button:+++quarkus.rabbitmqclient.nio.enabled+++[]
+config_property_copy_button:+++quarkus.rabbitmqclient.amqp-091.connection-timeout+++[]
 endif::add-copy-button-to-config-props[]
 
 
-`+++quarkus.rabbitmqclient."client-name".nio.enabled+++`
+`+++quarkus.rabbitmqclient."client-name".amqp-091.connection-timeout+++`
 ifdef::add-copy-button-to-config-props[]
-config_property_copy_button:+++quarkus.rabbitmqclient."client-name".nio.enabled+++[]
+config_property_copy_button:+++quarkus.rabbitmqclient."client-name".amqp-091.connection-timeout+++[]
+endif::add-copy-button-to-config-props[]
+
+[.description]
+--
+Connection timeout in milliseconds
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_RABBITMQCLIENT_AMQP_091_CONNECTION_TIMEOUT+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_RABBITMQCLIENT_AMQP_091_CONNECTION_TIMEOUT+++`
+endif::add-copy-button-to-env-var[]
+--
+|int
+|`+++60000+++`
+
+a| [[quarkus-rabbitmq-client_quarkus-rabbitmqclient-amqp-091-connection-close-timeout]] [.property-path]##link:#quarkus-rabbitmq-client_quarkus-rabbitmqclient-amqp-091-connection-close-timeout[`+++quarkus.rabbitmqclient.amqp-091.connection-close-timeout+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.rabbitmqclient.amqp-091.connection-close-timeout+++[]
+endif::add-copy-button-to-config-props[]
+
+
+`+++quarkus.rabbitmqclient."client-name".amqp-091.connection-close-timeout+++`
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.rabbitmqclient."client-name".amqp-091.connection-close-timeout+++[]
+endif::add-copy-button-to-config-props[]
+
+[.description]
+--
+Connection close timeout in milliseconds
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_RABBITMQCLIENT_AMQP_091_CONNECTION_CLOSE_TIMEOUT+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_RABBITMQCLIENT_AMQP_091_CONNECTION_CLOSE_TIMEOUT+++`
+endif::add-copy-button-to-env-var[]
+--
+|int
+|`+++-1+++`
+
+a| [[quarkus-rabbitmq-client_quarkus-rabbitmqclient-amqp-091-requested-heartbeat]] [.property-path]##link:#quarkus-rabbitmq-client_quarkus-rabbitmqclient-amqp-091-requested-heartbeat[`+++quarkus.rabbitmqclient.amqp-091.requested-heartbeat+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.rabbitmqclient.amqp-091.requested-heartbeat+++[]
+endif::add-copy-button-to-config-props[]
+
+
+`+++quarkus.rabbitmqclient."client-name".amqp-091.requested-heartbeat+++`
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.rabbitmqclient."client-name".amqp-091.requested-heartbeat+++[]
+endif::add-copy-button-to-config-props[]
+
+[.description]
+--
+Heartbeat interval in seconds
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_RABBITMQCLIENT_AMQP_091_REQUESTED_HEARTBEAT+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_RABBITMQCLIENT_AMQP_091_REQUESTED_HEARTBEAT+++`
+endif::add-copy-button-to-env-var[]
+--
+|int
+|`+++60+++`
+
+a| [[quarkus-rabbitmq-client_quarkus-rabbitmqclient-amqp-091-handshake-timeout]] [.property-path]##link:#quarkus-rabbitmq-client_quarkus-rabbitmqclient-amqp-091-handshake-timeout[`+++quarkus.rabbitmqclient.amqp-091.handshake-timeout+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.rabbitmqclient.amqp-091.handshake-timeout+++[]
+endif::add-copy-button-to-config-props[]
+
+
+`+++quarkus.rabbitmqclient."client-name".amqp-091.handshake-timeout+++`
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.rabbitmqclient."client-name".amqp-091.handshake-timeout+++[]
+endif::add-copy-button-to-config-props[]
+
+[.description]
+--
+Handshake timeout in milliseconds
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_RABBITMQCLIENT_AMQP_091_HANDSHAKE_TIMEOUT+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_RABBITMQCLIENT_AMQP_091_HANDSHAKE_TIMEOUT+++`
+endif::add-copy-button-to-env-var[]
+--
+|int
+|`+++10000+++`
+
+a| [[quarkus-rabbitmq-client_quarkus-rabbitmqclient-amqp-091-shutdown-timeout]] [.property-path]##link:#quarkus-rabbitmq-client_quarkus-rabbitmqclient-amqp-091-shutdown-timeout[`+++quarkus.rabbitmqclient.amqp-091.shutdown-timeout+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.rabbitmqclient.amqp-091.shutdown-timeout+++[]
+endif::add-copy-button-to-config-props[]
+
+
+`+++quarkus.rabbitmqclient."client-name".amqp-091.shutdown-timeout+++`
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.rabbitmqclient."client-name".amqp-091.shutdown-timeout+++[]
+endif::add-copy-button-to-config-props[]
+
+[.description]
+--
+Shutdown timeout in milliseconds
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_RABBITMQCLIENT_AMQP_091_SHUTDOWN_TIMEOUT+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_RABBITMQCLIENT_AMQP_091_SHUTDOWN_TIMEOUT+++`
+endif::add-copy-button-to-env-var[]
+--
+|int
+|`+++10000+++`
+
+a| [[quarkus-rabbitmq-client_quarkus-rabbitmqclient-amqp-091-requested-channel-max]] [.property-path]##link:#quarkus-rabbitmq-client_quarkus-rabbitmqclient-amqp-091-requested-channel-max[`+++quarkus.rabbitmqclient.amqp-091.requested-channel-max+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.rabbitmqclient.amqp-091.requested-channel-max+++[]
+endif::add-copy-button-to-config-props[]
+
+
+`+++quarkus.rabbitmqclient."client-name".amqp-091.requested-channel-max+++`
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.rabbitmqclient."client-name".amqp-091.requested-channel-max+++[]
+endif::add-copy-button-to-config-props[]
+
+[.description]
+--
+Maximum number of channels per connection
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_RABBITMQCLIENT_AMQP_091_REQUESTED_CHANNEL_MAX+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_RABBITMQCLIENT_AMQP_091_REQUESTED_CHANNEL_MAX+++`
+endif::add-copy-button-to-env-var[]
+--
+|int
+|`+++2047+++`
+
+a| [[quarkus-rabbitmq-client_quarkus-rabbitmqclient-amqp-091-requested-frame-max]] [.property-path]##link:#quarkus-rabbitmq-client_quarkus-rabbitmqclient-amqp-091-requested-frame-max[`+++quarkus.rabbitmqclient.amqp-091.requested-frame-max+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.rabbitmqclient.amqp-091.requested-frame-max+++[]
+endif::add-copy-button-to-config-props[]
+
+
+`+++quarkus.rabbitmqclient."client-name".amqp-091.requested-frame-max+++`
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.rabbitmqclient."client-name".amqp-091.requested-frame-max+++[]
+endif::add-copy-button-to-config-props[]
+
+[.description]
+--
+Maximum frame size
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_RABBITMQCLIENT_AMQP_091_REQUESTED_FRAME_MAX+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_RABBITMQCLIENT_AMQP_091_REQUESTED_FRAME_MAX+++`
+endif::add-copy-button-to-env-var[]
+--
+|int
+|`+++0+++`
+
+a| [[quarkus-rabbitmq-client_quarkus-rabbitmqclient-amqp-091-max-inbound-message-body-size]] [.property-path]##link:#quarkus-rabbitmq-client_quarkus-rabbitmqclient-amqp-091-max-inbound-message-body-size[`+++quarkus.rabbitmqclient.amqp-091.max-inbound-message-body-size+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.rabbitmqclient.amqp-091.max-inbound-message-body-size+++[]
+endif::add-copy-button-to-config-props[]
+
+
+`+++quarkus.rabbitmqclient."client-name".amqp-091.max-inbound-message-body-size+++`
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.rabbitmqclient."client-name".amqp-091.max-inbound-message-body-size+++[]
+endif::add-copy-button-to-config-props[]
+
+[.description]
+--
+Maximum body size of inbound (received) messages in bytes.
+
+Default value is 67,108,864 (64 MiB).
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_RABBITMQCLIENT_AMQP_091_MAX_INBOUND_MESSAGE_BODY_SIZE+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_RABBITMQCLIENT_AMQP_091_MAX_INBOUND_MESSAGE_BODY_SIZE+++`
+endif::add-copy-button-to-env-var[]
+--
+|int
+|`+++67108864+++`
+
+a| [[quarkus-rabbitmq-client_quarkus-rabbitmqclient-amqp-091-network-recovery-interval]] [.property-path]##link:#quarkus-rabbitmq-client_quarkus-rabbitmqclient-amqp-091-network-recovery-interval[`+++quarkus.rabbitmqclient.amqp-091.network-recovery-interval+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.rabbitmqclient.amqp-091.network-recovery-interval+++[]
+endif::add-copy-button-to-config-props[]
+
+
+`+++quarkus.rabbitmqclient."client-name".amqp-091.network-recovery-interval+++`
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.rabbitmqclient."client-name".amqp-091.network-recovery-interval+++[]
+endif::add-copy-button-to-config-props[]
+
+[.description]
+--
+Network recovery interval in milliseconds
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_RABBITMQCLIENT_AMQP_091_NETWORK_RECOVERY_INTERVAL+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_RABBITMQCLIENT_AMQP_091_NETWORK_RECOVERY_INTERVAL+++`
+endif::add-copy-button-to-env-var[]
+--
+|int
+|`+++5000+++`
+
+a| [[quarkus-rabbitmq-client_quarkus-rabbitmqclient-amqp-091-channel-rpc-timeout]] [.property-path]##link:#quarkus-rabbitmq-client_quarkus-rabbitmqclient-amqp-091-channel-rpc-timeout[`+++quarkus.rabbitmqclient.amqp-091.channel-rpc-timeout+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.rabbitmqclient.amqp-091.channel-rpc-timeout+++[]
+endif::add-copy-button-to-config-props[]
+
+
+`+++quarkus.rabbitmqclient."client-name".amqp-091.channel-rpc-timeout+++`
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.rabbitmqclient."client-name".amqp-091.channel-rpc-timeout+++[]
+endif::add-copy-button-to-config-props[]
+
+[.description]
+--
+Channel RPC timeout in milliseconds
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_RABBITMQCLIENT_AMQP_091_CHANNEL_RPC_TIMEOUT+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_RABBITMQCLIENT_AMQP_091_CHANNEL_RPC_TIMEOUT+++`
+endif::add-copy-button-to-env-var[]
+--
+|int
+|`+++600000+++`
+
+a| [[quarkus-rabbitmq-client_quarkus-rabbitmqclient-amqp-091-channel-rpc-response-type-check]] [.property-path]##link:#quarkus-rabbitmq-client_quarkus-rabbitmqclient-amqp-091-channel-rpc-response-type-check[`+++quarkus.rabbitmqclient.amqp-091.channel-rpc-response-type-check+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.rabbitmqclient.amqp-091.channel-rpc-response-type-check+++[]
+endif::add-copy-button-to-config-props[]
+
+
+`+++quarkus.rabbitmqclient."client-name".amqp-091.channel-rpc-response-type-check+++`
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.rabbitmqclient."client-name".amqp-091.channel-rpc-response-type-check+++[]
+endif::add-copy-button-to-config-props[]
+
+[.description]
+--
+Validate channel RPC response type
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_RABBITMQCLIENT_AMQP_091_CHANNEL_RPC_RESPONSE_TYPE_CHECK+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_RABBITMQCLIENT_AMQP_091_CHANNEL_RPC_RESPONSE_TYPE_CHECK+++`
+endif::add-copy-button-to-env-var[]
+--
+|boolean
+|`+++false+++`
+
+a| [[quarkus-rabbitmq-client_quarkus-rabbitmqclient-amqp-091-connection-recovery]] [.property-path]##link:#quarkus-rabbitmq-client_quarkus-rabbitmqclient-amqp-091-connection-recovery[`+++quarkus.rabbitmqclient.amqp-091.connection-recovery+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.rabbitmqclient.amqp-091.connection-recovery+++[]
+endif::add-copy-button-to-config-props[]
+
+
+`+++quarkus.rabbitmqclient."client-name".amqp-091.connection-recovery+++`
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.rabbitmqclient."client-name".amqp-091.connection-recovery+++[]
+endif::add-copy-button-to-config-props[]
+
+[.description]
+--
+Recover connection on failure
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_RABBITMQCLIENT_AMQP_091_CONNECTION_RECOVERY+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_RABBITMQCLIENT_AMQP_091_CONNECTION_RECOVERY+++`
+endif::add-copy-button-to-env-var[]
+--
+|boolean
+|`+++true+++`
+
+a| [[quarkus-rabbitmq-client_quarkus-rabbitmqclient-amqp-091-topology-recovery]] [.property-path]##link:#quarkus-rabbitmq-client_quarkus-rabbitmqclient-amqp-091-topology-recovery[`+++quarkus.rabbitmqclient.amqp-091.topology-recovery+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.rabbitmqclient.amqp-091.topology-recovery+++[]
+endif::add-copy-button-to-config-props[]
+
+
+`+++quarkus.rabbitmqclient."client-name".amqp-091.topology-recovery+++`
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.rabbitmqclient."client-name".amqp-091.topology-recovery+++[]
+endif::add-copy-button-to-config-props[]
+
+[.description]
+--
+Recover topology on failure
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_RABBITMQCLIENT_AMQP_091_TOPOLOGY_RECOVERY+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_RABBITMQCLIENT_AMQP_091_TOPOLOGY_RECOVERY+++`
+endif::add-copy-button-to-env-var[]
+--
+|boolean
+|`+++true+++`
+
+a| [[quarkus-rabbitmq-client_quarkus-rabbitmqclient-amqp-091-sasl]] [.property-path]##link:#quarkus-rabbitmq-client_quarkus-rabbitmqclient-amqp-091-sasl[`+++quarkus.rabbitmqclient.amqp-091.sasl+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.rabbitmqclient.amqp-091.sasl+++[]
+endif::add-copy-button-to-config-props[]
+
+
+`+++quarkus.rabbitmqclient."client-name".amqp-091.sasl+++`
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.rabbitmqclient."client-name".amqp-091.sasl+++[]
+endif::add-copy-button-to-config-props[]
+
+[.description]
+--
+SASL authentication mechanisms
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_RABBITMQCLIENT_AMQP_091_SASL+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_RABBITMQCLIENT_AMQP_091_SASL+++`
+endif::add-copy-button-to-env-var[]
+--
+a|`plain`, `external`
+|`+++plain+++`
+
+h|[[quarkus-rabbitmq-client_section_quarkus-rabbitmqclient-amqp-091-nio]] [.section-name.section-level2]##link:#quarkus-rabbitmq-client_section_quarkus-rabbitmqclient-amqp-091-nio[Non-blocking IO configuration]##
+h|Type
+h|Default
+
+a| [[quarkus-rabbitmq-client_quarkus-rabbitmqclient-amqp-091-nio-enabled]] [.property-path]##link:#quarkus-rabbitmq-client_quarkus-rabbitmqclient-amqp-091-nio-enabled[`+++quarkus.rabbitmqclient.amqp-091.nio.enabled+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.rabbitmqclient.amqp-091.nio.enabled+++[]
+endif::add-copy-button-to-config-props[]
+
+
+`+++quarkus.rabbitmqclient."client-name".amqp-091.nio.enabled+++`
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.rabbitmqclient."client-name".amqp-091.nio.enabled+++[]
 endif::add-copy-button-to-config-props[]
 
 [.description]
@@ -1130,24 +1108,24 @@ Enables non blocking IO
 
 
 ifdef::add-copy-button-to-env-var[]
-Environment variable: env_var_with_copy_button:+++QUARKUS_RABBITMQCLIENT_NIO_ENABLED+++[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_RABBITMQCLIENT_AMQP_091_NIO_ENABLED+++[]
 endif::add-copy-button-to-env-var[]
 ifndef::add-copy-button-to-env-var[]
-Environment variable: `+++QUARKUS_RABBITMQCLIENT_NIO_ENABLED+++`
+Environment variable: `+++QUARKUS_RABBITMQCLIENT_AMQP_091_NIO_ENABLED+++`
 endif::add-copy-button-to-env-var[]
 --
 |boolean
 |`+++false+++`
 
-a| [[quarkus-rabbitmq-client_quarkus-rabbitmqclient-nio-read-byte-buffer-size]] [.property-path]##link:#quarkus-rabbitmq-client_quarkus-rabbitmqclient-nio-read-byte-buffer-size[`+++quarkus.rabbitmqclient.nio.read-byte-buffer-size+++`]##
+a| [[quarkus-rabbitmq-client_quarkus-rabbitmqclient-amqp-091-nio-read-byte-buffer-size]] [.property-path]##link:#quarkus-rabbitmq-client_quarkus-rabbitmqclient-amqp-091-nio-read-byte-buffer-size[`+++quarkus.rabbitmqclient.amqp-091.nio.read-byte-buffer-size+++`]##
 ifdef::add-copy-button-to-config-props[]
-config_property_copy_button:+++quarkus.rabbitmqclient.nio.read-byte-buffer-size+++[]
+config_property_copy_button:+++quarkus.rabbitmqclient.amqp-091.nio.read-byte-buffer-size+++[]
 endif::add-copy-button-to-config-props[]
 
 
-`+++quarkus.rabbitmqclient."client-name".nio.read-byte-buffer-size+++`
+`+++quarkus.rabbitmqclient."client-name".amqp-091.nio.read-byte-buffer-size+++`
 ifdef::add-copy-button-to-config-props[]
-config_property_copy_button:+++quarkus.rabbitmqclient."client-name".nio.read-byte-buffer-size+++[]
+config_property_copy_button:+++quarkus.rabbitmqclient."client-name".amqp-091.nio.read-byte-buffer-size+++[]
 endif::add-copy-button-to-config-props[]
 
 [.description]
@@ -1156,24 +1134,24 @@ Read buffer size in bytes
 
 
 ifdef::add-copy-button-to-env-var[]
-Environment variable: env_var_with_copy_button:+++QUARKUS_RABBITMQCLIENT_NIO_READ_BYTE_BUFFER_SIZE+++[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_RABBITMQCLIENT_AMQP_091_NIO_READ_BYTE_BUFFER_SIZE+++[]
 endif::add-copy-button-to-env-var[]
 ifndef::add-copy-button-to-env-var[]
-Environment variable: `+++QUARKUS_RABBITMQCLIENT_NIO_READ_BYTE_BUFFER_SIZE+++`
+Environment variable: `+++QUARKUS_RABBITMQCLIENT_AMQP_091_NIO_READ_BYTE_BUFFER_SIZE+++`
 endif::add-copy-button-to-env-var[]
 --
 |int
 |`+++32768+++`
 
-a| [[quarkus-rabbitmq-client_quarkus-rabbitmqclient-nio-write-byte-buffer-size]] [.property-path]##link:#quarkus-rabbitmq-client_quarkus-rabbitmqclient-nio-write-byte-buffer-size[`+++quarkus.rabbitmqclient.nio.write-byte-buffer-size+++`]##
+a| [[quarkus-rabbitmq-client_quarkus-rabbitmqclient-amqp-091-nio-write-byte-buffer-size]] [.property-path]##link:#quarkus-rabbitmq-client_quarkus-rabbitmqclient-amqp-091-nio-write-byte-buffer-size[`+++quarkus.rabbitmqclient.amqp-091.nio.write-byte-buffer-size+++`]##
 ifdef::add-copy-button-to-config-props[]
-config_property_copy_button:+++quarkus.rabbitmqclient.nio.write-byte-buffer-size+++[]
+config_property_copy_button:+++quarkus.rabbitmqclient.amqp-091.nio.write-byte-buffer-size+++[]
 endif::add-copy-button-to-config-props[]
 
 
-`+++quarkus.rabbitmqclient."client-name".nio.write-byte-buffer-size+++`
+`+++quarkus.rabbitmqclient."client-name".amqp-091.nio.write-byte-buffer-size+++`
 ifdef::add-copy-button-to-config-props[]
-config_property_copy_button:+++quarkus.rabbitmqclient."client-name".nio.write-byte-buffer-size+++[]
+config_property_copy_button:+++quarkus.rabbitmqclient."client-name".amqp-091.nio.write-byte-buffer-size+++[]
 endif::add-copy-button-to-config-props[]
 
 [.description]
@@ -1182,24 +1160,24 @@ Write buffer size in bytes
 
 
 ifdef::add-copy-button-to-env-var[]
-Environment variable: env_var_with_copy_button:+++QUARKUS_RABBITMQCLIENT_NIO_WRITE_BYTE_BUFFER_SIZE+++[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_RABBITMQCLIENT_AMQP_091_NIO_WRITE_BYTE_BUFFER_SIZE+++[]
 endif::add-copy-button-to-env-var[]
 ifndef::add-copy-button-to-env-var[]
-Environment variable: `+++QUARKUS_RABBITMQCLIENT_NIO_WRITE_BYTE_BUFFER_SIZE+++`
+Environment variable: `+++QUARKUS_RABBITMQCLIENT_AMQP_091_NIO_WRITE_BYTE_BUFFER_SIZE+++`
 endif::add-copy-button-to-env-var[]
 --
 |int
 |`+++32768+++`
 
-a| [[quarkus-rabbitmq-client_quarkus-rabbitmqclient-nio-threads]] [.property-path]##link:#quarkus-rabbitmq-client_quarkus-rabbitmqclient-nio-threads[`+++quarkus.rabbitmqclient.nio.threads+++`]##
+a| [[quarkus-rabbitmq-client_quarkus-rabbitmqclient-amqp-091-nio-threads]] [.property-path]##link:#quarkus-rabbitmq-client_quarkus-rabbitmqclient-amqp-091-nio-threads[`+++quarkus.rabbitmqclient.amqp-091.nio.threads+++`]##
 ifdef::add-copy-button-to-config-props[]
-config_property_copy_button:+++quarkus.rabbitmqclient.nio.threads+++[]
+config_property_copy_button:+++quarkus.rabbitmqclient.amqp-091.nio.threads+++[]
 endif::add-copy-button-to-config-props[]
 
 
-`+++quarkus.rabbitmqclient."client-name".nio.threads+++`
+`+++quarkus.rabbitmqclient."client-name".amqp-091.nio.threads+++`
 ifdef::add-copy-button-to-config-props[]
-config_property_copy_button:+++quarkus.rabbitmqclient."client-name".nio.threads+++[]
+config_property_copy_button:+++quarkus.rabbitmqclient."client-name".amqp-091.nio.threads+++[]
 endif::add-copy-button-to-config-props[]
 
 [.description]
@@ -1208,24 +1186,24 @@ Number of non blocking IO threads
 
 
 ifdef::add-copy-button-to-env-var[]
-Environment variable: env_var_with_copy_button:+++QUARKUS_RABBITMQCLIENT_NIO_THREADS+++[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_RABBITMQCLIENT_AMQP_091_NIO_THREADS+++[]
 endif::add-copy-button-to-env-var[]
 ifndef::add-copy-button-to-env-var[]
-Environment variable: `+++QUARKUS_RABBITMQCLIENT_NIO_THREADS+++`
+Environment variable: `+++QUARKUS_RABBITMQCLIENT_AMQP_091_NIO_THREADS+++`
 endif::add-copy-button-to-env-var[]
 --
 |int
 |`+++1+++`
 
-a| [[quarkus-rabbitmq-client_quarkus-rabbitmqclient-nio-write-enqueuing-timeout]] [.property-path]##link:#quarkus-rabbitmq-client_quarkus-rabbitmqclient-nio-write-enqueuing-timeout[`+++quarkus.rabbitmqclient.nio.write-enqueuing-timeout+++`]##
+a| [[quarkus-rabbitmq-client_quarkus-rabbitmqclient-amqp-091-nio-write-enqueuing-timeout]] [.property-path]##link:#quarkus-rabbitmq-client_quarkus-rabbitmqclient-amqp-091-nio-write-enqueuing-timeout[`+++quarkus.rabbitmqclient.amqp-091.nio.write-enqueuing-timeout+++`]##
 ifdef::add-copy-button-to-config-props[]
-config_property_copy_button:+++quarkus.rabbitmqclient.nio.write-enqueuing-timeout+++[]
+config_property_copy_button:+++quarkus.rabbitmqclient.amqp-091.nio.write-enqueuing-timeout+++[]
 endif::add-copy-button-to-config-props[]
 
 
-`+++quarkus.rabbitmqclient."client-name".nio.write-enqueuing-timeout+++`
+`+++quarkus.rabbitmqclient."client-name".amqp-091.nio.write-enqueuing-timeout+++`
 ifdef::add-copy-button-to-config-props[]
-config_property_copy_button:+++quarkus.rabbitmqclient."client-name".nio.write-enqueuing-timeout+++[]
+config_property_copy_button:+++quarkus.rabbitmqclient."client-name".amqp-091.nio.write-enqueuing-timeout+++[]
 endif::add-copy-button-to-config-props[]
 
 [.description]
@@ -1234,24 +1212,24 @@ Write enqueuing timeout in milliseconds
 
 
 ifdef::add-copy-button-to-env-var[]
-Environment variable: env_var_with_copy_button:+++QUARKUS_RABBITMQCLIENT_NIO_WRITE_ENQUEUING_TIMEOUT+++[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_RABBITMQCLIENT_AMQP_091_NIO_WRITE_ENQUEUING_TIMEOUT+++[]
 endif::add-copy-button-to-env-var[]
 ifndef::add-copy-button-to-env-var[]
-Environment variable: `+++QUARKUS_RABBITMQCLIENT_NIO_WRITE_ENQUEUING_TIMEOUT+++`
+Environment variable: `+++QUARKUS_RABBITMQCLIENT_AMQP_091_NIO_WRITE_ENQUEUING_TIMEOUT+++`
 endif::add-copy-button-to-env-var[]
 --
 |int
 |`+++10000+++`
 
-a| [[quarkus-rabbitmq-client_quarkus-rabbitmqclient-nio-write-queue-capacity]] [.property-path]##link:#quarkus-rabbitmq-client_quarkus-rabbitmqclient-nio-write-queue-capacity[`+++quarkus.rabbitmqclient.nio.write-queue-capacity+++`]##
+a| [[quarkus-rabbitmq-client_quarkus-rabbitmqclient-amqp-091-nio-write-queue-capacity]] [.property-path]##link:#quarkus-rabbitmq-client_quarkus-rabbitmqclient-amqp-091-nio-write-queue-capacity[`+++quarkus.rabbitmqclient.amqp-091.nio.write-queue-capacity+++`]##
 ifdef::add-copy-button-to-config-props[]
-config_property_copy_button:+++quarkus.rabbitmqclient.nio.write-queue-capacity+++[]
+config_property_copy_button:+++quarkus.rabbitmqclient.amqp-091.nio.write-queue-capacity+++[]
 endif::add-copy-button-to-config-props[]
 
 
-`+++quarkus.rabbitmqclient."client-name".nio.write-queue-capacity+++`
+`+++quarkus.rabbitmqclient."client-name".amqp-091.nio.write-queue-capacity+++`
 ifdef::add-copy-button-to-config-props[]
-config_property_copy_button:+++quarkus.rabbitmqclient."client-name".nio.write-queue-capacity+++[]
+config_property_copy_button:+++quarkus.rabbitmqclient."client-name".amqp-091.nio.write-queue-capacity+++[]
 endif::add-copy-button-to-config-props[]
 
 [.description]
@@ -1260,14 +1238,41 @@ Write queue capacity.
 
 
 ifdef::add-copy-button-to-env-var[]
-Environment variable: env_var_with_copy_button:+++QUARKUS_RABBITMQCLIENT_NIO_WRITE_QUEUE_CAPACITY+++[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_RABBITMQCLIENT_AMQP_091_NIO_WRITE_QUEUE_CAPACITY+++[]
 endif::add-copy-button-to-env-var[]
 ifndef::add-copy-button-to-env-var[]
-Environment variable: `+++QUARKUS_RABBITMQCLIENT_NIO_WRITE_QUEUE_CAPACITY+++`
+Environment variable: `+++QUARKUS_RABBITMQCLIENT_AMQP_091_NIO_WRITE_QUEUE_CAPACITY+++`
 endif::add-copy-button-to-env-var[]
 --
 |int
 |`+++10000+++`
+
+
+a| [[quarkus-rabbitmq-client_quarkus-rabbitmqclient-amqp-091-properties-property-name]] [.property-path]##link:#quarkus-rabbitmq-client_quarkus-rabbitmqclient-amqp-091-properties-property-name[`+++quarkus.rabbitmqclient.amqp-091.properties."property-name"+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.rabbitmqclient.amqp-091.properties."property-name"+++[]
+endif::add-copy-button-to-config-props[]
+
+
+`+++quarkus.rabbitmqclient."client-name".amqp-091.properties."property-name"+++`
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.rabbitmqclient."client-name".amqp-091.properties."property-name"+++[]
+endif::add-copy-button-to-config-props[]
+
+[.description]
+--
+Client properties
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_RABBITMQCLIENT_AMQP_091_PROPERTIES__PROPERTY_NAME_+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_RABBITMQCLIENT_AMQP_091_PROPERTIES__PROPERTY_NAME_+++`
+endif::add-copy-button-to-env-var[]
+--
+|Map<String,String>
+|
 
 
 
