@@ -1,6 +1,5 @@
 package io.quarkiverse.rabbitmqclient.deployment;
 
-import java.util.Collection;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -18,6 +17,7 @@ import org.jboss.jandex.*;
 import io.opentelemetry.api.OpenTelemetry;
 import io.quarkiverse.rabbitmqclient.*;
 import io.quarkiverse.rabbitmqclient.core.deployment.CloseClientsOnShutdownBuildItem;
+import io.quarkiverse.rabbitmqclient.core.deployment.NamedClientInjectionPoints;
 import io.quarkiverse.rabbitmqclient.core.runtime.CloseableClient;
 import io.quarkiverse.rabbitmqclient.runtime.MetricsType;
 import io.quarkiverse.rabbitmqclient.runtime.RabbitMQHealthCheck;
@@ -48,8 +48,9 @@ import io.quarkus.virtual.threads.VirtualThreads;
 class QuarkusRabbitMQClientProcessor {
 
     private static final String FEATURE = "rabbitmq-client";
-    private static final DotName NAMED_RABBITMQ_CLIENT_ANNOTATION = DotName
-            .createSimple(NamedRabbitMQClient.class.getName());
+    private static final DotName RABBITMQ_CLIENT = DotName.createSimple(RabbitMQClient.class);
+    @SuppressWarnings("removal")
+    private static final DotName LEGACY_NAMED_RABBITMQ_CLIENT = DotName.createSimple(NamedRabbitMQClient.class);
 
     @BuildStep
     FeatureBuildItem feature() {
@@ -64,10 +65,14 @@ class QuarkusRabbitMQClientProcessor {
         }
     }
 
+    /**
+     * Registers the deprecated {@link io.quarkiverse.rabbitmqclient.NamedRabbitMQClient} qualifier. The core extension
+     * registers {@link io.quarkiverse.rabbitmqclient.core.NamedRabbitMQClient}.
+     */
     @BuildStep
     public void registerAdditionalBeans(BuildProducer<AdditionalBeanBuildItem> additionalBeanBuildItemProducer) {
         additionalBeanBuildItemProducer
-                .produce(AdditionalBeanBuildItem.builder().addBeanClass(NamedRabbitMQClient.class).build());
+                .produce(AdditionalBeanBuildItem.builder().addBeanClass(LEGACY_NAMED_RABBITMQ_CLIENT.toString()).build());
     }
 
     /**
@@ -117,8 +122,10 @@ class QuarkusRabbitMQClientProcessor {
                 configurator.addQualifier(Default.class);
             } else {
                 configurator.addQualifier().annotation(DotNames.NAMED).addValue("value", clientBuildItem.getId()).done();
-                configurator.addQualifier().annotation(NamedRabbitMQClient.class).addValue("value", clientBuildItem.getId())
-                        .done();
+                configurator.addQualifier().annotation(NamedClientInjectionPoints.NAMED_RABBITMQ_CLIENT)
+                        .addValue("value", clientBuildItem.getId()).done();
+                configurator.addQualifier().annotation(LEGACY_NAMED_RABBITMQ_CLIENT)
+                        .addValue("value", clientBuildItem.getId()).done();
             }
             syntheticBean.produce(configurator.done());
         }
@@ -189,10 +196,9 @@ class QuarkusRabbitMQClientProcessor {
                             metricsType, true));
         }
 
-        IndexView indexView = indexBuildItem.getIndex();
-        Collection<AnnotationInstance> clientAnnotations = indexView.getAnnotations(NAMED_RABBITMQ_CLIENT_ANNOTATION);
-        for (AnnotationInstance annotation : clientAnnotations) {
-            String id = annotation.value().asString();
+        // only names injected as RabbitMQClient; other extensions handle the qualifier on their own client types
+        for (String id : NamedClientInjectionPoints.findNames(indexBuildItem.getIndex(), RABBITMQ_CLIENT,
+                LEGACY_NAMED_RABBITMQ_CLIENT)) {
             String name = resolveConfigName(id, clients);
             boolean clientEnabled = Optional.ofNullable(clients.clients().get(name))
                     .map(RabbitMQClientBuildConfig::clientEnabled)
@@ -214,17 +220,15 @@ class QuarkusRabbitMQClientProcessor {
     public void validateClients(ValidationPhaseBuildItem validationPhase,
             BuildProducer<ValidationPhaseBuildItem.ValidationErrorBuildItem> errors,
             List<QuarkusRabbitMQClientBuildItem> clients) {
-        if (clients.stream().filter(
-                c -> !c.isDefaultClient() && RabbitMQClientsConfig.DEFAULT_CLIENT_NAME.equalsIgnoreCase(c.getConfigId()))
-                .count() > 1) {
+        if (clients.stream().anyMatch(
+                c -> !c.isDefaultClient() && RabbitMQClientsConfig.DEFAULT_CLIENT_NAME.equalsIgnoreCase(c.getConfigId()))) {
             errors.produce(new ValidationPhaseBuildItem.ValidationErrorBuildItem(
                     new IllegalArgumentException("RabbitMQ client name '" + RabbitMQClientsConfig.DEFAULT_CLIENT_NAME
                             + "' is reserved for the default client.")));
         }
 
-        if (clients.stream()
-                .filter(c -> !c.isDefaultClient() && RabbitMQClientsConfig.DEFAULT_CLIENT_NAME.equalsIgnoreCase(c.getId()))
-                .count() > 1) {
+        if (clients.stream().anyMatch(
+                c -> !c.isDefaultClient() && RabbitMQClientsConfig.DEFAULT_CLIENT_NAME.equalsIgnoreCase(c.getId()))) {
             errors.produce(new ValidationPhaseBuildItem.ValidationErrorBuildItem(
                     new IllegalArgumentException("RabbitMQ client id '" + RabbitMQClientsConfig.DEFAULT_CLIENT_NAME
                             + "' is reserved for the default client.")));

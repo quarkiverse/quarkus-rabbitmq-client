@@ -3,7 +3,9 @@ package io.quarkiverse.rabbitmqclient.core.deployment;
 import java.util.List;
 import java.util.concurrent.ScheduledExecutorService;
 
+import io.quarkiverse.rabbitmqclient.core.NamedRabbitMQClient;
 import io.quarkiverse.rabbitmqclient.core.runtime.ClientShutdown;
+import io.quarkus.arc.deployment.AdditionalBeanBuildItem;
 import io.quarkus.core.Phase;
 import io.quarkus.core.deployment.service.ServiceRegistrar;
 import io.quarkus.deployment.annotations.BuildStep;
@@ -13,6 +15,14 @@ import io.quarkus.deployment.builditem.ExecutorBuildItem;
  * Build steps shared by the RabbitMQ client extensions.
  */
 class RabbitMQClientCoreProcessor {
+
+    /**
+     * Registers the {@link NamedRabbitMQClient} qualifier, which lives outside the application's bean archive.
+     */
+    @BuildStep
+    AdditionalBeanBuildItem registerQualifier() {
+        return AdditionalBeanBuildItem.builder().addBeanClass(NamedRabbitMQClient.class).build();
+    }
 
     /**
      * Closes all clients while the main executor is still running. Closing a connection dispatches shutdown signals
