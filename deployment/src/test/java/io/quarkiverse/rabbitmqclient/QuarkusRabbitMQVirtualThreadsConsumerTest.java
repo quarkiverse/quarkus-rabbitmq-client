@@ -10,6 +10,7 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.RegisterExtension;
 
+import io.quarkiverse.rabbitmqclient.core.NamedRabbitMQClient;
 import io.quarkiverse.rabbitmqclient.util.ConsumerThreadProbe;
 import io.quarkiverse.rabbitmqclient.util.RabbitMQTestContainer;
 import io.quarkus.test.QuarkusExtensionTest;

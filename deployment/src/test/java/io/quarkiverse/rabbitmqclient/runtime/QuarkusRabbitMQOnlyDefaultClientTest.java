@@ -13,8 +13,8 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.RegisterExtension;
 
-import io.quarkiverse.rabbitmqclient.NamedRabbitMQClient;
 import io.quarkiverse.rabbitmqclient.RabbitMQClient;
+import io.quarkiverse.rabbitmqclient.core.NamedRabbitMQClient;
 import io.quarkiverse.rabbitmqclient.util.DefaultClientService;
 import io.quarkus.arc.Arc;
 import io.quarkus.arc.InjectableBean;

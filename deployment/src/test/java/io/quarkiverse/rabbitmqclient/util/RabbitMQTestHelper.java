@@ -9,8 +9,8 @@ import jakarta.inject.Inject;
 
 import com.rabbitmq.client.*;
 
-import io.quarkiverse.rabbitmqclient.NamedRabbitMQClient;
 import io.quarkiverse.rabbitmqclient.RabbitMQClient;
+import io.quarkiverse.rabbitmqclient.core.NamedRabbitMQClient;
 
 @ApplicationScoped
 public class RabbitMQTestHelper {

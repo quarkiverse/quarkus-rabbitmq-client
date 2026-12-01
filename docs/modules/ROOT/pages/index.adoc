@@ -73,6 +73,9 @@ quarkus.rabbitmqclient.<name>.port=5672
 All configuration options that are available on the default non named RabbitMQ client are available. Injecting a named RabbitMQ client, e.g. foo, can be achieved as follows.
 
 ```java
+import io.quarkiverse.rabbitmqclient.RabbitMQClient;
+import io.quarkiverse.rabbitmqclient.core.NamedRabbitMQClient;
+
 @ApplicationScoped
 public class MessageService {
 
@@ -81,6 +84,10 @@ public class MessageService {
     RabbitMQClient fooClient;
 }
 ```
+
+A named client is created for each name used with `@NamedRabbitMQClient` on an injected field or parameter of type `RabbitMQClient`, also when wrapped in `Instance`, `InjectableInstance` or `Provider`, or injected as `@All List<RabbitMQClient>` (or `@All List<InstanceHandle<RabbitMQClient>>`). The annotation on any other type, and on producer fields, does not create a client. Injecting the same name in several places shares one client.
+
+NOTE: `io.quarkiverse.rabbitmqclient.NamedRabbitMQClient` is deprecated for removal. It still works for the AMQP 0-9-1 `RabbitMQClient`, but not for the upcoming AMQP 1.0 client. Use `io.quarkiverse.rabbitmqclient.core.NamedRabbitMQClient` instead.
 
 It is possible to use multiple RabbitMQ clients in the same class as long as they are all named, or in combination with the default client. The name `default` is reserved for the default client and if used will trigger a deployment exception.
 

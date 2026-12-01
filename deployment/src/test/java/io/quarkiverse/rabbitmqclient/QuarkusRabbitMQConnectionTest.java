@@ -13,6 +13,7 @@ import org.junit.jupiter.api.extension.RegisterExtension;
 
 import com.rabbitmq.client.Connection;
 
+import io.quarkiverse.rabbitmqclient.core.NamedRabbitMQClient;
 import io.quarkiverse.rabbitmqclient.util.RabbitMQTestContainer;
 import io.quarkus.test.QuarkusExtensionTest;
 import io.quarkus.test.common.WithTestResource;
