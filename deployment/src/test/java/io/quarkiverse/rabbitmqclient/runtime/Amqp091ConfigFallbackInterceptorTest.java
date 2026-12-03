@@ -44,6 +44,15 @@ public class Amqp091ConfigFallbackInterceptorTest {
     }
 
     @Test
+    public void testAmqp10GroupKeysAreNotRemapped() {
+        for (String name : new String[] { P + "amqp-10.connection-timeout", P + "amqp-10.sasl",
+                P + "other.amqp-10.connection-timeout", P + "amqp-10.recovery.enabled" }) {
+            Assertions.assertNull(toFlatName(name), name);
+            Assertions.assertNull(toGroupName(name), name);
+        }
+    }
+
+    @Test
     public void testAmqp091KeyWinsOverFlatKeyWithHigherOrdinal() {
         SmallRyeConfig config = config(
                 new PropertiesConfigSource(Map.of(P + "other.amqp-091.requested-heartbeat", "1"), "application", 250),
