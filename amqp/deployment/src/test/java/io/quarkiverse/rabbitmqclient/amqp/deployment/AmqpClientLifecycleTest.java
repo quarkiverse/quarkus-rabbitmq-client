@@ -92,12 +92,9 @@ public class AmqpClientLifecycleTest {
 
             Connection named = client.connect("tracked");
             Assertions.assertEquals(1, trackedConnections(client));
+            Assertions.assertSame(named, client.connect("tracked"));
+            // a close by the application is seen at once, not when the asynchronous state listener runs
             named.close();
-            // the close listener runs asynchronously on the dispatching executor
-            long deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(10);
-            while (trackedConnections(client) != 0 && System.nanoTime() < deadline) {
-                Thread.sleep(10);
-            }
             Assertions.assertEquals(0, trackedConnections(client));
         } finally {
             client.close();

@@ -29,7 +29,9 @@ import io.quarkiverse.rabbitmqclient.core.runtime.CloseableClient;
 /**
  * AMQP 1.0 client backed by one {@link Environment}.
  * <p>
- * Named connections are reused until they close; a closed connection leaves the reuse map. Unnamed connections are
+ * Named connections are reused until they close; a closed connection leaves the reuse map, at once when the
+ * application closes it (see {@link ClientConnection}), and when its state listener runs if the broker closes it. Unnamed
+ * connections are
  * not tracked here, the environment closes them. Opening a connection holds a lock per name only, so a slow broker
  * does not block connections with other names. {@link #close()} waits for the connections being opened, so none
  * leaks, and rejects later {@code connect} calls.
@@ -66,7 +68,8 @@ public class RabbitMQAmqpClientImpl implements RabbitMQAmqpClient, CloseableClie
      */
     @Override
     public Connection connect() {
-        return whileOpen(() -> open(UUID.randomUUID().toString(), () -> {
+        return whileOpen(() -> new ClientConnection(open(UUID.randomUUID().toString(), () -> {
+        }), () -> {
         }));
     }
 
@@ -87,10 +90,12 @@ public class RabbitMQAmqpClientImpl implements RabbitMQAmqpClient, CloseableClie
                     }
                     if (named.connection == null) {
                         try {
-                            named.connection = open(name, () -> {
+                            Runnable onClosed = () -> {
                                 named.closed.set(true);
                                 connections.remove(name, named);
-                            });
+                            };
+                            // the wrapper sees a close by the application at once, the listener a close by the broker
+                            named.connection = new ClientConnection(open(name, onClosed), onClosed);
                         } catch (RuntimeException e) {
                             connections.remove(name, named);
                             throw e;
@@ -99,7 +104,7 @@ public class RabbitMQAmqpClientImpl implements RabbitMQAmqpClient, CloseableClie
                     if (!named.closed.get()) {
                         return named.connection;
                     }
-                    // closed, possibly before its listener ran: replace it
+                    // closed by the broker, possibly before the listener removed it: replace it
                     connections.remove(name, named);
                 } finally {
                     named.lock.unlock();
