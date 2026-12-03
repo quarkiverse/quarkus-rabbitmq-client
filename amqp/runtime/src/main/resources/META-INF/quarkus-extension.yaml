@@ -1,0 +1,12 @@
+---
+name: "RabbitMQ Client AMQP 1.0"
+description: "Connect to RabbitMQ over AMQP 1.0 with the RabbitMQ AMQP 1.0 Java client"
+metadata:
+  keywords:
+    - "rabbitmq-client"
+    - "rabbitmq"
+    - "amqp"
+    - "amqp-1.0"
+  categories:
+    - "messaging"
+  status: "preview"

@@ -179,7 +179,36 @@ quarkus.otel.enabled=true
 quarkus.otel.metrics.enabled=true
 ```
 
+[[amqp-10]]
+== AMQP 1.0 (preview)
+
+The `quarkus-rabbitmq-client-amqp` extension provides a client for the AMQP 1.0 protocol, based on the
+https://github.com/rabbitmq/rabbitmq-amqp-java-client[RabbitMQ AMQP 1.0 Java client]. It requires RabbitMQ 4.0 or
+later. The extension is in preview: its API and configuration may change.
+
+[source,xml,subs=attributes+]
+----
+<dependency>
+    <groupId>io.quarkiverse.rabbitmqclient</groupId>
+    <artifactId>quarkus-rabbitmq-client-amqp</artifactId>
+    <version>{quarkus-rabbitmq-client-version}</version>
+</dependency>
+----
+
+Inject `RabbitMQAmqpClient` to use the default client, or `@NamedRabbitMQClient("<name>") RabbitMQAmqpClient` for a named
+client. Both extensions can be used side by side. They share the `quarkus.rabbitmqclient` keys for the broker, the
+credentials, TLS and virtual threads, while the protocol specific settings are in the `amqp-091` and `amqp-10` groups.
+
+NOTE: With `addresses`, the AMQP 1.0 client connects with TLS only if `tls.enabled=true`: an `amqps` scheme in `uri` does not enable TLS for the addresses.
+
+NOTE: `tls.validate-server-certificate=false` is ignored by the AMQP 1.0 client when a key store or a trust store is configured: the server certificate is then validated against the trust store, or the JDK trust store.
+
 [[configuration-reference]]
 == Configuration Reference
 
 include::includes/quarkus-rabbitmq-client.adoc[leveloffset=+1, opts=optional]
+
+[[amqp-10-configuration-reference]]
+=== AMQP 1.0 (preview)
+
+include::includes/quarkus-rabbitmq-client-amqp.adoc[leveloffset=+2, opts=optional]
