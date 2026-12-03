@@ -51,6 +51,12 @@ public class RabbitMQRecorder {
         };
     }
 
+    private RabbitMQClientConfig clientConfig(String configId) {
+        RabbitMQClientsConfig clientsConfig = this.config.getValue();
+        return RabbitMQClientsConfig.DEFAULT_CLIENT_NAME.equals(configId) ? clientsConfig.defaultClient()
+                : clientsConfig.namedClients().get(configId);
+    }
+
     // RUNTIME INIT
     public void warnDeprecatedConfig() {
         Set<String> clientNames = new HashSet<>(config.getValue().clients().keySet());
@@ -69,7 +75,7 @@ public class RabbitMQRecorder {
             RabbitMQClientParams params = new RabbitMQClientParams();
             params.setId(id);
             params.setLaunchMode(launchMode);
-            params.setConfig(this.config.getValue().clients().get(configId));
+            params.setConfig(clientConfig(configId));
             params.setExecutorService(resolveExecutorService(ctx, params.getConfig(), executorService));
             params.setDefault(isDefault);
 
@@ -85,7 +91,7 @@ public class RabbitMQRecorder {
             RabbitMQClientParams params = new RabbitMQClientParams();
             params.setId(id);
             params.setLaunchMode(launchMode);
-            params.setConfig(this.config.getValue().clients().get(configId));
+            params.setConfig(clientConfig(configId));
             params.setExecutorService(resolveExecutorService(ctx, params.getConfig(), executorService));
             params.setDefault(isDefault);
 
@@ -101,7 +107,7 @@ public class RabbitMQRecorder {
             RabbitMQClientParams params = new RabbitMQClientParams();
             params.setId(id);
             params.setLaunchMode(launchMode);
-            params.setConfig(this.config.getValue().clients().get(configId));
+            params.setConfig(clientConfig(configId));
             params.setExecutorService(resolveExecutorService(ctx, params.getConfig(), executorService));
             params.setDefault(isDefault);
             return new RabbitMQClientImpl(params, new QuarkusOpenTelemetryMetricsCollector(
