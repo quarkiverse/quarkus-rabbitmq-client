@@ -17,6 +17,7 @@
         <quarkus.version>4.0.1</quarkus.version>
         <exec-plugin.version>3.6.4</exec-plugin.version>
         <amqp-client.version>5.37.1</amqp-client.version>
+        <amqp10-client.version>1.7.0</amqp10-client.version>
         <assertj.version>3.27.7</assertj.version>
         <!-- empty default so @{argLine} resolves; the Quarkus Maven extension appends to it where active -->
         <argLine></argLine>
@@ -29,6 +30,7 @@
     </scm>
     <modules>
         <module>core</module>
+        <module>amqp</module>
         <module>deployment</module>
         <module>runtime</module>
     </modules>
@@ -40,6 +42,11 @@
                 <version>${quarkus.version}</version>
                 <type>pom</type>
                 <scope>import</scope>
+            </dependency>
+            <dependency>
+                <groupId>com.rabbitmq.client</groupId>
+                <artifactId>amqp-client</artifactId>
+                <version>${amqp10-client.version}</version>
             </dependency>
             <dependency>
                 <groupId>org.assertj</groupId>
