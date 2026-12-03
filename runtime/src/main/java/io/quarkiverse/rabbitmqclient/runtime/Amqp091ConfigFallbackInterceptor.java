@@ -49,6 +49,7 @@ public class Amqp091ConfigFallbackInterceptor implements ConfigSourceInterceptor
     static final String GROUP = "amqp-091";
 
     private static final String GROUP_PREFIX = GROUP + ".";
+    private static final Set<String> RESERVED_GROUPS = Set.of(GROUP, "amqp-10");
     private static final String NIO_PREFIX = "nio.";
     private static final String PROPERTIES_PREFIX = "properties.";
 
@@ -222,6 +223,7 @@ public class Amqp091ConfigFallbackInterceptor implements ConfigSourceInterceptor
 
     /**
      * Returns the first segment of the name (the client name, possibly quoted) if it is followed by more segments.
+     * The protocol group names {@code amqp-091} and {@code amqp-10} are reserved and never a client name.
      */
     private static String clientSegment(String rest) {
         int end;
@@ -237,7 +239,8 @@ public class Amqp091ConfigFallbackInterceptor implements ConfigSourceInterceptor
         if (end <= 0 || end >= rest.length() - 1 || rest.charAt(end) != '.') {
             return null;
         }
-        return rest.substring(0, end);
+        String segment = rest.substring(0, end);
+        return RESERVED_GROUPS.contains(segment) ? null : segment;
     }
 
     private static String quote(String clientName) {
