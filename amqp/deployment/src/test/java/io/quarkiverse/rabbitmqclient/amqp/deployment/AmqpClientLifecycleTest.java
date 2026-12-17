@@ -21,6 +21,7 @@ import org.junit.jupiter.api.Timeout;
 import org.junit.jupiter.api.extension.RegisterExtension;
 
 import com.rabbitmq.client.amqp.Connection;
+import com.rabbitmq.client.amqp.metrics.NoOpMetricsCollector;
 
 import io.quarkiverse.rabbitmqclient.amqp.RabbitMQAmqpClient;
 import io.quarkiverse.rabbitmqclient.amqp.RabbitMQAmqpClients;
@@ -84,7 +85,7 @@ public class AmqpClientLifecycleTest {
     @Test
     public void testOnlyOpenNamedConnectionsAreTracked() throws Exception {
         RabbitMQAmqpClientImpl client = new RabbitMQAmqpClientImpl("tracking", config.defaultClient(),
-                ForkJoinPool.commonPool());
+                ForkJoinPool.commonPool(), NoOpMetricsCollector.INSTANCE);
         try {
             client.connect();
             client.connect();
@@ -104,7 +105,7 @@ public class AmqpClientLifecycleTest {
     @Test
     public void testClosedClientRejectsConnect() {
         RabbitMQAmqpClientImpl client = new RabbitMQAmqpClientImpl("closed", config.defaultClient(),
-                ForkJoinPool.commonPool());
+                ForkJoinPool.commonPool(), NoOpMetricsCollector.INSTANCE);
         client.connect("before-close");
         client.close();
         client.close();

@@ -40,6 +40,7 @@ public class SharedPrefixConfigMappingTest {
             P + "hostname", "default-host",
             P + "tls.enabled", "false",
             P + "health.enabled", "true",
+            P + "metrics.enabled", "false",
             P + "amqp-091.requested-heartbeat", "11",
             P + "amqp-10.idle-timeout", "12S",
             P + "shared.id", "shared-id",
@@ -68,6 +69,21 @@ public class SharedPrefixConfigMappingTest {
         Assertions.assertEquals("shared-id", amqp10BuildConfig.namedClients().get("shared").id().orElseThrow());
         Assertions.assertEquals("default-host", amqp10Config.defaultClient().hostname());
         Assertions.assertEquals(Duration.ofSeconds(12), amqp10Config.defaultClient().amqp10().idleTimeout());
+
+        // one key switches the metrics of both protocols
+        Assertions.assertFalse(amqp091BuildConfig.metricsEnabled());
+        Assertions.assertFalse(amqp10BuildConfig.metricsEnabled());
+    }
+
+    /**
+     * Without the AMQP 0-9-1 extension, the AMQP 1.0 root declares the shared metrics key on its own.
+     */
+    @Test
+    public void testMetricsKeyWithoutAmqp091() throws Exception {
+        // the mapping validation fails on a key that maps to no root
+        SmallRyeConfig config = config(List.of(RabbitMQAmqpClientsConfig.class, RabbitMQAmqpClientsBuildConfig.class),
+                Map.of(P + "metrics.enabled", "false"));
+        Assertions.assertFalse(config.getConfigMapping(RabbitMQAmqpClientsBuildConfig.class).metricsEnabled());
     }
 
     /**
@@ -110,8 +126,12 @@ public class SharedPrefixConfigMappingTest {
     }
 
     private static SmallRyeConfig config(List<Class<?>> mappings) throws Exception {
+        return config(mappings, PROPERTIES);
+    }
+
+    private static SmallRyeConfig config(List<Class<?>> mappings, Map<String, String> properties) throws Exception {
         SmallRyeConfigBuilder builder = new SmallRyeConfigBuilder()
-                .withSources(new PropertiesConfigSource(PROPERTIES, "test", 250))
+                .withSources(new PropertiesConfigSource(properties, "test", 250))
                 .withConverter(Duration.class, 200, new DurationConverter());
         // SmallRye Config keeps the mappings in a HashSet; an insertion ordered set makes the mapping order explicit
         SmallRyeConfigBuilder.MappingBuilder mappingBuilder = builder.getMappingsBuilder();

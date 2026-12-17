@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.ExecutorService;
+import java.util.function.Function;
 import java.util.function.Predicate;
 import java.util.stream.Collectors;
 
@@ -19,16 +20,19 @@ import org.jboss.jandex.ClassType;
 import org.jboss.jandex.DotName;
 import org.jboss.jandex.ParameterizedType;
 
+import io.opentelemetry.api.OpenTelemetry;
 import io.quarkiverse.rabbitmqclient.amqp.RabbitMQAmqpClient;
 import io.quarkiverse.rabbitmqclient.amqp.RabbitMQAmqpClientBuildConfig;
 import io.quarkiverse.rabbitmqclient.amqp.RabbitMQAmqpClients;
 import io.quarkiverse.rabbitmqclient.amqp.RabbitMQAmqpClientsBuildConfig;
 import io.quarkiverse.rabbitmqclient.amqp.RabbitMQAmqpClientsConfig;
+import io.quarkiverse.rabbitmqclient.amqp.runtime.MetricsType;
 import io.quarkiverse.rabbitmqclient.amqp.runtime.RabbitMQAmqpHealthCheck;
 import io.quarkiverse.rabbitmqclient.amqp.runtime.RabbitMQAmqpRecorder;
 import io.quarkiverse.rabbitmqclient.core.deployment.CloseClientsOnShutdownBuildItem;
 import io.quarkiverse.rabbitmqclient.core.deployment.NamedClientInjectionPoints;
 import io.quarkiverse.rabbitmqclient.core.runtime.CloseableClient;
+import io.quarkus.arc.SyntheticCreationalContext;
 import io.quarkus.arc.deployment.BeanArchiveIndexBuildItem;
 import io.quarkus.arc.deployment.BeanDefiningAnnotationBuildItem;
 import io.quarkus.arc.deployment.CustomScopeAnnotationsBuildItem;
@@ -43,6 +47,9 @@ import io.quarkus.deployment.annotations.ExecutionTime;
 import io.quarkus.deployment.annotations.Record;
 import io.quarkus.deployment.builditem.ExecutorBuildItem;
 import io.quarkus.deployment.builditem.FeatureBuildItem;
+import io.quarkus.deployment.builditem.OpenTelemetrySdkBuildItem;
+import io.quarkus.deployment.metrics.MetricsCapabilityBuildItem;
+import io.quarkus.runtime.metrics.MetricsFactory;
 import io.quarkus.smallrye.health.deployment.spi.HealthBuildItem;
 import io.quarkus.virtual.threads.VirtualThreads;
 
@@ -118,7 +125,10 @@ class RabbitMQAmqpClientProcessor {
     @Record(ExecutionTime.RUNTIME_INIT)
     @BuildStep
     void produceClientBeans(RabbitMQAmqpRecorder recorder, List<RabbitMQAmqpClientBuildItem> clients,
-            BuildProducer<SyntheticBeanBuildItem> syntheticBeans, ExecutorBuildItem executorBuildItem) {
+            BuildProducer<SyntheticBeanBuildItem> syntheticBeans, ExecutorBuildItem executorBuildItem,
+            RabbitMQAmqpClientsBuildConfig config, Optional<MetricsCapabilityBuildItem> metricsCapability,
+            Optional<OpenTelemetrySdkBuildItem> openTelemetrySdk) {
+        MetricsType metricsType = metricsType(config, metricsCapability, openTelemetrySdk);
         String defaultClientId = null;
         for (RabbitMQAmqpClientBuildItem client : clients) {
             SyntheticBeanBuildItem.ExtendedBeanConfigurator configurator = SyntheticBeanBuildItem
@@ -128,10 +138,12 @@ class RabbitMQAmqpClientProcessor {
                     .setRuntimeInit()
                     .autoClose(true)
                     .unremovable()
-                    .createWith(recorder.createClient(client.getConfigName(), client.getId(),
-                            executorBuildItem.getExecutorProxy()))
+                    .createWith(creator(recorder, metricsType, client, executorBuildItem.getExecutorProxy()))
                     .addInjectionPoint(ClassType.create(ExecutorService.class),
                             AnnotationInstance.builder(VirtualThreads.class).build());
+            if (metricsType == MetricsType.OPEN_TELEMETRY) {
+                configurator.addInjectionPoint(ClassType.create(OpenTelemetry.class));
+            }
             if (client.isDefaultClient()) {
                 defaultClientId = client.getId();
                 configurator.addQualifier(Default.class);
@@ -155,6 +167,35 @@ class RabbitMQAmqpClientProcessor {
                 .setRuntimeInit()
                 .createWith(recorder.initClients(defaultClientId))
                 .done());
+    }
+
+    /**
+     * Micrometer if present, else OpenTelemetry if its metrics are enabled, else none. Same choice as the AMQP 0-9-1
+     * extension, both follow {@code quarkus.rabbitmqclient.metrics.enabled}.
+     */
+    private static MetricsType metricsType(RabbitMQAmqpClientsBuildConfig config,
+            Optional<MetricsCapabilityBuildItem> metricsCapability, Optional<OpenTelemetrySdkBuildItem> openTelemetrySdk) {
+        if (!config.metricsEnabled()) {
+            return MetricsType.NOOP;
+        }
+        if (metricsCapability.isPresent() && metricsCapability.get().metricsSupported(MetricsFactory.MICROMETER)) {
+            return MetricsType.MICROMETER;
+        }
+        if (openTelemetrySdk.isPresent() && openTelemetrySdk.get().isMetricsBuildTimeEnabled()) {
+            return MetricsType.OPEN_TELEMETRY;
+        }
+        return MetricsType.NOOP;
+    }
+
+    private static Function<SyntheticCreationalContext<RabbitMQAmqpClient>, RabbitMQAmqpClient> creator(
+            RabbitMQAmqpRecorder recorder, MetricsType metricsType, RabbitMQAmqpClientBuildItem client,
+            ExecutorService executor) {
+        return switch (metricsType) {
+            case MICROMETER -> recorder.createClientWithMicrometerMetrics(client.getConfigName(), client.getId(), executor);
+            case OPEN_TELEMETRY ->
+                recorder.createClientWithOpenTelemetryMetrics(client.getConfigName(), client.getId(), executor);
+            case NOOP -> recorder.createClientWithNoopMetrics(client.getConfigName(), client.getId(), executor);
+        };
     }
 
     @BuildStep

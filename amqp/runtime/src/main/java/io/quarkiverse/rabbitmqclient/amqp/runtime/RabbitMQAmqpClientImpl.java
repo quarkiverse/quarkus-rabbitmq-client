@@ -21,6 +21,7 @@ import com.rabbitmq.client.amqp.ConnectionBuilder;
 import com.rabbitmq.client.amqp.Environment;
 import com.rabbitmq.client.amqp.Resource;
 import com.rabbitmq.client.amqp.impl.AmqpEnvironmentBuilder;
+import com.rabbitmq.client.amqp.metrics.MetricsCollector;
 
 import io.quarkiverse.rabbitmqclient.amqp.RabbitMQAmqpClient;
 import io.quarkiverse.rabbitmqclient.amqp.RabbitMQAmqpClientConfig;
@@ -52,13 +53,16 @@ public class RabbitMQAmqpClientImpl implements RabbitMQAmqpClient, CloseableClie
      * @param id the client id.
      * @param config the client configuration.
      * @param dispatchingExecutor the executor consumer callbacks run on; it is not shut down by this client.
+     * @param metricsCollector the collector of the metrics of this client.
      */
-    public RabbitMQAmqpClientImpl(String id, RabbitMQAmqpClientConfig config, Executor dispatchingExecutor) {
+    public RabbitMQAmqpClientImpl(String id, RabbitMQAmqpClientConfig config, Executor dispatchingExecutor,
+            MetricsCollector metricsCollector) {
         this.id = id;
         this.config = config;
         // AmqpEnvironmentBuilder is the documented entry point of the library (see the Environment javadoc): the API
         // package has no factory, and the EnvironmentBuilder interface does not expose the dispatching executor
-        AmqpEnvironmentBuilder builder = new AmqpEnvironmentBuilder().dispatchingExecutor(dispatchingExecutor);
+        AmqpEnvironmentBuilder builder = new AmqpEnvironmentBuilder().dispatchingExecutor(dispatchingExecutor)
+                .metricsCollector(metricsCollector);
         ConnectionSettingsConfigurer.configure(builder.connectionSettings(), id, config);
         this.environment = builder.build();
     }

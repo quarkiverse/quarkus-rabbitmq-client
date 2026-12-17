@@ -70,6 +70,27 @@ endif::add-copy-button-to-env-var[]
 |boolean
 |`+++true+++`
 
+a|icon:lock[title=Fixed at build time] [[quarkus-rabbitmq-client-amqp_quarkus-rabbitmqclient-metrics-enabled]] [.property-path]##link:#quarkus-rabbitmq-client-amqp_quarkus-rabbitmqclient-metrics-enabled[`+++quarkus.rabbitmqclient.metrics.enabled+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.rabbitmqclient.metrics.enabled+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Whether metrics are enabled.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_RABBITMQCLIENT_METRICS_ENABLED+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_RABBITMQCLIENT_METRICS_ENABLED+++`
+endif::add-copy-button-to-env-var[]
+--
+|boolean
+|`+++true+++`
+
 a| [[quarkus-rabbitmq-client-amqp_quarkus-rabbitmqclient-uri]] [.property-path]##link:#quarkus-rabbitmq-client-amqp_quarkus-rabbitmqclient-uri[`+++quarkus.rabbitmqclient.uri+++`]##
 ifdef::add-copy-button-to-config-props[]
 config_property_copy_button:+++quarkus.rabbitmqclient.uri+++[]
