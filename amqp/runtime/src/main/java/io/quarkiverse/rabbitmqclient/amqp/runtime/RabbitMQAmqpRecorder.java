@@ -4,11 +4,16 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.concurrent.ExecutorService;
 import java.util.function.Function;
+import java.util.function.Supplier;
 
 import jakarta.enterprise.inject.Any;
 import jakarta.enterprise.inject.Instance;
 import jakarta.enterprise.util.TypeLiteral;
 
+import com.rabbitmq.client.amqp.metrics.MetricsCollector;
+import com.rabbitmq.client.amqp.metrics.NoOpMetricsCollector;
+
+import io.opentelemetry.api.OpenTelemetry;
 import io.quarkiverse.rabbitmqclient.amqp.RabbitMQAmqpClient;
 import io.quarkiverse.rabbitmqclient.amqp.RabbitMQAmqpClientConfig;
 import io.quarkiverse.rabbitmqclient.amqp.RabbitMQAmqpClients;
@@ -28,14 +33,36 @@ public class RabbitMQAmqpRecorder {
     }
 
     // RUNTIME INIT
-    public Function<SyntheticCreationalContext<RabbitMQAmqpClient>, RabbitMQAmqpClient> createClient(String configName,
-            String id, ExecutorService executorService) {
-        return ctx -> {
-            RabbitMQAmqpClientConfig clientConfig = clientConfig(config.getValue(), configName);
-            ExecutorService dispatchingExecutor = ClientExecutors.resolveExecutorService(ctx,
-                    clientConfig.virtualThreadsEnabled(), executorService);
-            return new RabbitMQAmqpClientImpl(id, clientConfig, dispatchingExecutor);
-        };
+    public Function<SyntheticCreationalContext<RabbitMQAmqpClient>, RabbitMQAmqpClient> createClientWithNoopMetrics(
+            String configName, String id, ExecutorService executorService) {
+        return ctx -> createClient(ctx, configName, id, executorService, () -> NoOpMetricsCollector.INSTANCE);
+    }
+
+    // RUNTIME INIT
+    public Function<SyntheticCreationalContext<RabbitMQAmqpClient>, RabbitMQAmqpClient> createClientWithMicrometerMetrics(
+            String configName, String id, ExecutorService executorService) {
+        return ctx -> createClient(ctx, configName, id, executorService,
+                () -> new QuarkusAmqpMicrometerMetricsCollector(metricsTags(id)));
+    }
+
+    // RUNTIME INIT
+    public Function<SyntheticCreationalContext<RabbitMQAmqpClient>, RabbitMQAmqpClient> createClientWithOpenTelemetryMetrics(
+            String configName, String id, ExecutorService executorService) {
+        return ctx -> createClient(ctx, configName, id, executorService,
+                () -> new QuarkusAmqpOpenTelemetryMetricsCollector(ctx.getInjectedReference(OpenTelemetry.class),
+                        metricsTags(id)));
+    }
+
+    private RabbitMQAmqpClient createClient(SyntheticCreationalContext<RabbitMQAmqpClient> ctx, String configName,
+            String id, ExecutorService executorService, Supplier<MetricsCollector> metricsCollector) {
+        RabbitMQAmqpClientConfig clientConfig = clientConfig(config.getValue(), configName);
+        ExecutorService dispatchingExecutor = ClientExecutors.resolveExecutorService(ctx,
+                clientConfig.virtualThreadsEnabled(), executorService);
+        return new RabbitMQAmqpClientImpl(id, clientConfig, dispatchingExecutor, metricsCollector.get());
+    }
+
+    private static Map<String, String> metricsTags(String id) {
+        return Map.of("name", id);
     }
 
     private static RabbitMQAmqpClientConfig clientConfig(RabbitMQAmqpClientsConfig config, String configName) {

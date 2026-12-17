@@ -43,4 +43,11 @@ public interface RabbitMQAmqpClientsBuildConfig {
     @WithName("health.enabled")
     @WithDefault("true")
     boolean healthEnabled();
+
+    /**
+     * Whether metrics are enabled.
+     */
+    @WithName("metrics.enabled")
+    @WithDefault("true")
+    boolean metricsEnabled();
 }

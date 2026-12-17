@@ -159,6 +159,7 @@ CAUTION: On JDK 21 to 23, blocking inside a `synchronized` block pins the virtua
 
 See the https://quarkus.io/guides/virtual-threads[Quarkus virtual threads guide] for configuring the virtual threads executor, such as thread name prefix and shutdown timeout.
 
+[[metrics]]
 == Metrics
 Both Micrometer and OpenTelemetry Metrics are supported. Metrics are enabled by default. You can opt-out of metrics opt-out
 by specifying `quarkus.rabbitmqclient.metrics.enabled=false`. This will disable all metrics gathering.
@@ -202,6 +203,23 @@ credentials, TLS and virtual threads, while the protocol specific settings are i
 NOTE: With `addresses`, the AMQP 1.0 client connects with TLS only if `tls.enabled=true`: an `amqps` scheme in `uri` does not enable TLS for the addresses.
 
 NOTE: `tls.validate-server-certificate=false` is ignored by the AMQP 1.0 client when a key store or a trust store is configured: the server certificate is then validated against the trust store, or the JDK trust store.
+
+[[amqp-10-metrics]]
+=== Metrics
+The AMQP 1.0 clients report metrics the same way as the AMQP 0-9-1 clients (see <<metrics>>): Micrometer is preferred
+over OpenTelemetry, metrics are tagged with `name=<client-id>`, and `quarkus.rabbitmqclient.metrics.enabled=false`
+disables the metrics of both protocols.
+
+All AMQP 1.0 metrics are prefixed with `rabbitmq.amqp`, so they do not clash with the `rabbitmq` metrics of the AMQP
+0-9-1 clients:
+
+* `rabbitmq.amqp.connections`, `rabbitmq.amqp.publishers`, `rabbitmq.amqp.consumers`: open connections, publishers and
+consumers. Gauges in Micrometer, up-down counters in OpenTelemetry.
+* `rabbitmq.amqp.published`, `rabbitmq.amqp.published_accepted`, `rabbitmq.amqp.published_rejected`,
+`rabbitmq.amqp.published_released`: published messages and their outcome at the broker.
+* `rabbitmq.amqp.consumed`, `rabbitmq.amqp.consumed_accepted`, `rabbitmq.amqp.consumed_requeued`,
+`rabbitmq.amqp.consumed_discarded`: consumed messages and how the application settled them.
+* `rabbitmq.amqp.written_bytes`, `rabbitmq.amqp.read_bytes`: bytes written to and read from the network.
 
 [[configuration-reference]]
 == Configuration Reference
