@@ -54,7 +54,7 @@ public interface RabbitMQClientsBuildConfig {
     boolean healthEnabled();
 
     /**
-     * Disables metrics
+     * Whether metrics are enabled.
      */
     @WithName("metrics.enabled")
     @WithDefault("true")

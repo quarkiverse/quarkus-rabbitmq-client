@@ -78,7 +78,7 @@ endif::add-copy-button-to-config-props[]
 
 [.description]
 --
-Disables metrics
+Whether metrics are enabled.
 
 
 ifdef::add-copy-button-to-env-var[]
