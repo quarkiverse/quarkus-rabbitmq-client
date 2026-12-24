@@ -157,6 +157,9 @@ public class AmqpCoexistenceTest {
     private static void assertWarnings(List<LogRecord> records) {
         List<LogRecord> unrecognized = records.stream()
                 .filter(r -> r.getMessage() != null && r.getMessage().contains("Unrecognized configuration"))
+                // only our keys, the build may pass others such as -Dquarkus.version
+                .filter(r -> r.getParameters() != null && r.getParameters().length > 0
+                        && String.valueOf(r.getParameters()[0]).startsWith("quarkus.rabbitmqclient"))
                 .toList();
         Assertions.assertTrue(unrecognized.isEmpty(), () -> "unrecognized keys: " + describe(unrecognized));
 
